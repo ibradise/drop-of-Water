@@ -41,12 +41,16 @@ export function setTokenProvider(provider: TokenProvider | null): void {
   tokenProvider = provider;
 }
 
-const DEFAULT_BASE_URL = "http://localhost:3000";
+const MOCK_BASE_URL = "http://localhost:3000";
 
 function getBaseUrl(): string {
-  const envUrl = process.env.NEXT_PUBLIC_API_URL;
-  if (envUrl && envUrl.length > 0) return envUrl.replace(/\/$/, "");
-  return DEFAULT_BASE_URL;
+  const envUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (envUrl && envUrl.length > 0) return envUrl.replace(/\/+$/, "");
+  if (isMockMode()) return MOCK_BASE_URL;
+  throw new ApiError(
+    500,
+    "NEXT_PUBLIC_API_URL is not configured. Set it to the backend base URL, or set NEXT_PUBLIC_API_MOCK=true to run against the offline mock.",
+  );
 }
 
 function isMockMode(): boolean {

@@ -6,7 +6,7 @@ type Params = Promise<{ id: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
   return {
-    title: `Campaign ${id} — Drop of Water`,
+    title: `Campaign ${id}`,
     description: "Campaign details, sponsors, and the latest from the field.",
   };
 }
