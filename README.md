@@ -15,6 +15,8 @@ This repository is the **Next.js frontend**. It consumes a separate NestJS backe
 
 ## Getting started
 
+Requires **Node.js 24 (LTS)** — see `.nvmrc`.
+
 ```bash
 npm install
 cp .env.example .env.local   # fill in the values
