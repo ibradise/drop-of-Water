@@ -30,10 +30,7 @@ See `.env.example`. All variables are public (`NEXT_PUBLIC_*`).
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_API_URL` | Backend base URL |
-| `NEXT_PUBLIC_API_MOCK` | `true` runs an in-process mock API (no backend needed) |
 | `NEXT_PUBLIC_FIREBASE_*` | Firebase web config (auth + messaging) |
-
-> With `NEXT_PUBLIC_API_MOCK=true` the app runs fully offline against a seeded mock; set it to `false` to use the real backend.
 
 ## Scripts
 

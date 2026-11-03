@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/+$/, "");
-const MOCK_ENABLED = process.env.NEXT_PUBLIC_API_MOCK === "true";
 
 const PUBLIC_PROJECT_STATUSES = new Set(["fundable", "funded", "in_progress", "completed"]);
 const PUBLIC_CAMPAIGN_STATUSES = new Set(["active"]);
@@ -17,7 +16,7 @@ function asItems(payload: unknown): Record<string, unknown>[] {
 }
 
 async function fetchCollection(path: string): Promise<Record<string, unknown>[]> {
-  if (!API_URL || MOCK_ENABLED) return [];
+  if (!API_URL) return [];
   try {
     const response = await fetch(`${API_URL}${path}`, {
       headers: { Accept: "application/json" },

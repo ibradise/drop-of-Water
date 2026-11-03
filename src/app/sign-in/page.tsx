@@ -7,11 +7,11 @@ import { z } from "zod";
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ArrowRight, Eye, EyeOff, Lock, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useAuth } from "@/lib/auth/context";
 import { getSafeNext } from "@/lib/safe-next";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email"),
@@ -40,7 +40,7 @@ function SignInInner() {
   const router = useRouter();
   const search = useSearchParams();
   const next = getSafeNext(search.get("next"));
-  const { state, signInWithEmail, signInWithGoogle, devSignIn, isMockMode } = useAuth();
+  const { state, signInWithEmail, signInWithGoogle } = useAuth();
   const [submitting, setSubmitting] = useState<null | "email" | "google">(null);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -81,18 +81,6 @@ function SignInInner() {
     } catch (err) {
       console.error("Google sign in failed:", err);
       toast.error("We couldn't sign you in with Google. Please try again.");
-      setSubmitting(null);
-    }
-  };
-
-  const onDevSignIn = async (mode: "anon" | "meron") => {
-    setSubmitting("email");
-    try {
-      await devSignIn(mode);
-      router.push(next);
-    } catch (err) {
-      console.error("Demo sign in failed:", err);
-      toast.error("We couldn't sign you in. Please try again.");
       setSubmitting(null);
     }
   };
@@ -191,38 +179,6 @@ function SignInInner() {
       >
         Continue with Google
       </Button>
-
-      {isMockMode ? (
-        <Card className="border-dashed">
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-slate-500" />
-              <CardTitle className="text-base">Demo sign-in</CardTitle>
-            </div>
-            <CardDescription>
-              Quick sign-in with a local test identity. No password needed.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="primary"
-              onClick={() => onDevSignIn("meron")}
-              isLoading={submitting === "email"}
-            >
-              Sign in as Meron (existing donor)
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => onDevSignIn("anon")}
-              isLoading={submitting === "email"}
-            >
-              Sign in as a brand-new user (will need onboarding)
-            </Button>
-          </CardContent>
-        </Card>
-      ) : null}
 
       <p className="text-center text-sm text-slate-600">
         Don&apos;t have an account?{" "}

@@ -6,7 +6,6 @@ import { QueryProvider } from "@/lib/query/provider";
 import { AuthProvider } from "@/lib/auth/context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { MockBoot } from "@/components/mock-boot";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -73,16 +72,14 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
         <QueryProvider>
           <AuthProvider>
-            <MockBoot>
-              <SiteHeader />
-              <main className="flex-1 overflow-x-clip">
-                <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-                  {children}
-                </div>
-              </main>
-              <SiteFooter />
-              <Toaster richColors position="top-right" />
-            </MockBoot>
+            <SiteHeader />
+            <main className="flex-1 overflow-x-clip">
+              <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+                {children}
+              </div>
+            </main>
+            <SiteFooter />
+            <Toaster richColors position="top-right" />
           </AuthProvider>
         </QueryProvider>
       </body>
