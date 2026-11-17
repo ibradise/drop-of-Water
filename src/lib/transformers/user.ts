@@ -7,7 +7,7 @@ export const rawUserSchema = z.object({
   firebaseUid: z.string(),
   email: z.string().email(),
   name: z.string().min(2).max(120),
-  phoneNumber: z.string().optional(),
+  phoneNumber: z.string().nullable().optional(),
   roles: z.array(z.enum(ROLES)),
   entityType: z.enum(ENTITY_TYPES).nullable().optional(),
   isVerified: z.boolean(),

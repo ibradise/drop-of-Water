@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ROLES, ENTITY_TYPES } from "@/lib/enums";
+import { phoneNumberSchema } from "@/lib/phone";
 
 export const socialLinkSchema = z.object({
   platform: z.string().min(1),
@@ -21,7 +22,7 @@ export const userSchema = z.object({
   firebaseUid: z.string(),
   email: z.string().email(),
   name: z.string().min(2).max(120),
-  phoneNumber: z.string().optional(),
+  phoneNumber: z.string().nullable().optional(),
   roles: z.array(z.enum(ROLES)),
   entityType: z.enum(ENTITY_TYPES).nullable().optional(),
   isVerified: z.boolean(),
@@ -55,7 +56,7 @@ export const socialLinksOpSchema = z.object({
 export const registerUserSchema = z
   .object({
     name: z.string().min(2).max(120),
-    phoneNumber: z.string().optional(),
+    phoneNumber: phoneNumberSchema,
     roles: z.array(z.enum(ROLES)).optional(),
     entityType: z.enum(ENTITY_TYPES).optional(),
     profile: z.object({
@@ -76,7 +77,7 @@ export type RegisterUserInput = z.infer<typeof registerUserSchema>;
 export const updateMeSchema = z
   .object({
     name: z.string().min(2).max(120).optional(),
-    phoneNumber: z.string().optional(),
+    phoneNumber: phoneNumberSchema,
     entityType: z.enum(ENTITY_TYPES).optional(),
     profile: z.object({
       avatarUrl: z.string().url().optional(),
@@ -107,7 +108,7 @@ export type UpdateMeInput = z.infer<typeof updateMeSchema>;
 
 export const adminUpdateUserSchema = z.object({
   name: z.string().min(2).max(120).optional(),
-  phoneNumber: z.string().optional(),
+  phoneNumber: phoneNumberSchema,
   entityType: z.enum(ENTITY_TYPES).optional(),
   profile: z.object({
     avatarUrl: z.string().url().optional(),

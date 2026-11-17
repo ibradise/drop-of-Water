@@ -10,6 +10,8 @@ import { ArrowRight, Building2, Globe, MapPin, MessageSquare, User } from "lucid
 import { useAuth } from "@/lib/auth/context";
 import { getSafeNext } from "@/lib/safe-next";
 import { usersApi } from "@/lib/api/users";
+import { phoneNumberSchema } from "@/lib/phone";
+import { describeApiError } from "@/lib/errors";
 import type { RegisterUserInput } from "@/lib/schemas/user";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,7 +31,7 @@ const profileFormSchema = z.object({
 const formSchema = z
   .object({
     name: z.string().min(2, "Name must be at least 2 characters").max(120),
-    phoneNumber: z.string().optional(),
+    phoneNumber: phoneNumberSchema,
     entityType: z.enum(ENTITY_TYPES).optional(),
     profile: profileFormSchema.optional(),
   })
@@ -135,7 +137,7 @@ function OnboardingInner() {
       router.push(next);
     } catch (err) {
       console.error("Create profile failed:", err);
-      toast.error("We couldn't create your profile. Please check your entries and try again.");
+      toast.error(describeApiError(err, "We couldn't create your profile. Please check your entries and try again."));
       setSubmitting(false);
     }
   });
@@ -183,18 +185,24 @@ function OnboardingInner() {
                 htmlFor="phoneNumber"
                 className="mb-1 block text-sm font-medium text-slate-700"
               >
-                Phone (optional)
+                Phone <span className="font-normal text-slate-400">(optional)</span>
               </label>
               <input
                 id="phoneNumber"
                 type="tel"
+                inputMode="tel"
                 autoComplete="tel"
+                placeholder="0912 345 678 or +251 912 345 678"
                 {...register("phoneNumber")}
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
               />
               {errors.phoneNumber ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.phoneNumber.message}</p>
-              ) : null}
+              ) : (
+                <p className="mt-1 text-xs text-slate-400">
+                  We accept 09…, 07…, or +251… numbers.
+                </p>
+              )}
             </div>
             <div>
               <label

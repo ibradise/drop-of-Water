@@ -30,3 +30,44 @@ export function getErrorMessages(error: unknown, fallback: string = DEFAULT_MESS
   }
   return [getErrorMessage(error, fallback)];
 }
+
+/**
+ * Maps an error to a short, user-friendly toast message.
+ *
+ * Never exposes status codes, stack traces, Zod internals, or raw upstream
+ * text beyond a small set of known field-level validation messages. Unknown
+ * failures (network, CORS, 5xx, anything unrecognised) get `fallback`.
+ */
+export function describeApiError(error: unknown, fallback: string = DEFAULT_MESSAGE): string {
+  if (error instanceof ApiError) {
+    switch (error.statusCode) {
+      case 400: {
+        const detail = error.messages.join(" ").toLowerCase();
+        if (detail.includes("phone")) {
+          return "Enter a valid phone number, e.g. 0912345678 or +251912345678.";
+        }
+        if (detail.includes("email")) {
+          return "Enter a valid email address.";
+        }
+        if (detail.includes("name")) {
+          return "Enter a valid name (2–120 characters).";
+        }
+        if (detail.includes("url") || detail.includes("link")) {
+          return "Enter a valid URL starting with https://.";
+        }
+        return "Please check the highlighted fields and try again.";
+      }
+      case 401:
+        return "Your session expired. Please sign in again.";
+      case 403:
+        return "You don't have permission to do that.";
+      case 409:
+        return "An account with this email already exists. Try signing in instead.";
+      case 429:
+        return "Too many attempts. Please wait a moment and try again.";
+      default:
+        return fallback;
+    }
+  }
+  return fallback;
+}

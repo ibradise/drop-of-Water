@@ -11,13 +11,15 @@ import { toast } from "sonner";
 import { useAuth } from "@/lib/auth/context";
 import { usersApi } from "@/lib/api/users";
 import { ENTITY_TYPES } from "@/lib/enums";
+import { phoneNumberSchema } from "@/lib/phone";
+import { describeApiError } from "@/lib/errors";
 import { type UpdateMeInput } from "@/lib/schemas/user";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const formSchema = z.object({
   name: z.string().min(2, "At least 2 characters").max(120),
-  phoneNumber: z.string().optional(),
+  phoneNumber: phoneNumberSchema,
   entityType: z.enum(ENTITY_TYPES).optional(),
   avatarUrl: z
     .string()
@@ -102,7 +104,7 @@ export default function EditProfilePage() {
     },
     onError: (err) => {
       console.error("Save profile failed:", err);
-      toast.error("We couldn't save your profile. Please try again.");
+      toast.error(describeApiError(err, "We couldn't save your profile. Please try again."));
     },
   });
 
@@ -163,9 +165,10 @@ export default function EditProfilePage() {
               </Field>
               <Field label="Phone number" error={errors.phoneNumber?.message}>
                 <input
-                  type="text"
+                  type="tel"
+                  inputMode="tel"
                   autoComplete="tel"
-                  placeholder="Optional"
+                  placeholder="0912 345 678 or +251 912 345 678"
                   {...register("phoneNumber")}
                   className={inputCls(Boolean(errors.phoneNumber))}
                 />
