@@ -21,19 +21,14 @@ const BADGE_TONE: Record<"bronze" | "silver" | "gold" | "champion", Tone> = {
   champion: "success",
 };
 
-export default function PublicCertificatePage({
-  params,
-}: {
-  params: Promise<{ code: string }>;
-}) {
+export default function PublicCertificatePage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
   const router = useRouter();
 
   const certQ = useQuery({
     queryKey: ["certificates", "byCode", code],
     queryFn: () => certificatesApi.byCode(code),
-    retry: (count, err) =>
-      !(err instanceof ApiError && err.statusCode === 404) && count < 2,
+    retry: (count, err) => !(err instanceof ApiError && err.statusCode === 404) && count < 2,
   });
 
   if (certQ.isLoading) {
@@ -75,9 +70,7 @@ export default function PublicCertificatePage({
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
-            <Button onClick={() => certQ.refetch()}>
-              Retry
-            </Button>
+            <Button onClick={() => certQ.refetch()}>Retry</Button>
             <Button variant="outline" onClick={() => router.push("/")}>
               Back to home
             </Button>
@@ -127,18 +120,13 @@ export default function PublicCertificatePage({
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Row label="Recipient" value={cert.recipient.name} />
-          <Row
-            label="Type"
-            value={isFunding ? "Fundraising" : "Volunteer time"}
-          />
+          <Row label="Type" value={isFunding ? "Fundraising" : "Volunteer time"} />
           <Row label="Issued" value={issued} />
           <Row label="Version" value={`v${cert.version}`} />
           {isFunding && cert.totalAmount > 0 ? (
             <Row
               label="Total raised"
-              value={
-                <Money cents={cert.totalAmount} currency={cert.currency ?? "ETB"} />
-              }
+              value={<Money cents={cert.totalAmount} currency={cert.currency ?? "ETB"} />}
             />
           ) : null}
           {!isFunding && cert.totalHours > 0 ? (
@@ -174,8 +162,8 @@ export default function PublicCertificatePage({
             <CardTitle className="text-base">Verify on Drop of Water</CardTitle>
           </div>
           <CardDescription>
-            This certificate is verifiable by its code. Old share links keep
-            working even if a newer version is issued.
+            This certificate is verifiable by its code. Old share links keep working even if a newer
+            version is issued.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -196,9 +184,7 @@ export default function PublicCertificatePage({
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-        {label}
-      </div>
+      <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{label}</div>
       <div className="mt-0.5 text-sm text-slate-900">{value}</div>
     </div>
   );

@@ -2,30 +2,45 @@ import { z } from "zod";
 import { DONATION_STATUSES, PAYMENT_METHODS } from "@/lib/enums";
 import { checkoutSchema, type Donation } from "@/lib/schemas/donation";
 
-export const rawDonationSchema = z.object({
-  _id: z.string(),
-  campaignId: z.union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()]).nullable().optional(),
-  projectId: z.union([z.string(), z.undefined(), z.object({ _id: z.string() }).passthrough()]).optional(),
-  donorId: z.union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()]).nullable().optional(),
-  donorSnapshot: z.object({
-    name: z.string().optional(),
-    email: z.string().optional(),
-  }).optional(),
-  amount: z.union([z.number(), z.string()]),
-  drops: z.number().int().optional(),
-  currency: z.string().length(3),
-  paymentMethod: z.enum(PAYMENT_METHODS),
-  transactionId: z.string().nullable().optional(),
-  paidAt: z.string().nullable().optional(),
-  status: z.enum(DONATION_STATUSES),
-  requiresManualReview: z.boolean(),
-  message: z.string().max(1000).optional(),
-  isAnonymous: z.boolean(),
-  createdBy: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]).optional(),
-  updatedBy: z.union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()]).nullable().optional(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-}).passthrough();
+export const rawDonationSchema = z
+  .object({
+    _id: z.string(),
+    campaignId: z
+      .union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()])
+      .nullable()
+      .optional(),
+    projectId: z
+      .union([z.string(), z.undefined(), z.object({ _id: z.string() }).passthrough()])
+      .optional(),
+    donorId: z
+      .union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()])
+      .nullable()
+      .optional(),
+    donorSnapshot: z
+      .object({
+        name: z.string().optional(),
+        email: z.string().optional(),
+      })
+      .optional(),
+    amount: z.union([z.number(), z.string()]),
+    drops: z.number().int().optional(),
+    currency: z.string().length(3),
+    paymentMethod: z.enum(PAYMENT_METHODS),
+    transactionId: z.string().nullable().optional(),
+    paidAt: z.string().nullable().optional(),
+    status: z.enum(DONATION_STATUSES),
+    requiresManualReview: z.boolean(),
+    message: z.string().max(1000).optional(),
+    isAnonymous: z.boolean(),
+    createdBy: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]).optional(),
+    updatedBy: z
+      .union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()])
+      .nullable()
+      .optional(),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+  })
+  .passthrough();
 export type RawDonation = z.infer<typeof rawDonationSchema>;
 
 export const rawPaginatedDonationSchema = z.object({
@@ -48,11 +63,11 @@ export type RawDonationCreateResult = {
 
 function idOf(v: string | { _id: string } | null | undefined): string | null {
   if (!v) return null;
-  return typeof v === 'string' ? v : v._id;
+  return typeof v === "string" ? v : v._id;
 }
 
 function toNumber(v: number | string): number {
-  return typeof v === 'string' ? parseFloat(v) : v;
+  return typeof v === "string" ? parseFloat(v) : v;
 }
 
 export function toDonation(raw: RawDonation): Donation {

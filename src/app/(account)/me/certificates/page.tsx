@@ -29,16 +29,19 @@ export default function MeCertificatesPage() {
   });
 
   const generate = useMutation({
-    mutationFn: (type: CertificateType) =>
-      certificatesApi.generate({ type }),
+    mutationFn: (type: CertificateType) => certificatesApi.generate({ type }),
     onSuccess: () => {
-      toast.success("Your new certificate is ready below. You can make it public and share the link.");
+      toast.success(
+        "Your new certificate is ready below. You can make it public and share the link.",
+      );
       qc.invalidateQueries({ queryKey: ["certificates", "me"] });
       setGenerating(null);
     },
     onError: (err) => {
       console.error("Generate certificate failed:", err);
-      toast.error("We couldn't generate your certificate right now. Note the bronze tier needs 1,000 ETB raised or 10 volunteer hours — otherwise please try again.");
+      toast.error(
+        "We couldn't generate your certificate right now. Note the bronze tier needs 1,000 ETB raised or 10 volunteer hours — otherwise please try again.",
+      );
       setGenerating(null);
     },
   });
@@ -47,7 +50,11 @@ export default function MeCertificatesPage() {
     mutationFn: ({ id, isPublic }: { id: string; isPublic: boolean }) =>
       certificatesApi.setVisibility(id, { isPublic }),
     onSuccess: (_, { isPublic }) => {
-      toast.success(isPublic ? "Certificate is now public. Anyone with the link can view it." : "Certificate is now private. Only you can view it.");
+      toast.success(
+        isPublic
+          ? "Certificate is now public. Anyone with the link can view it."
+          : "Certificate is now private. Only you can view it.",
+      );
       qc.invalidateQueries({ queryKey: ["certificates", "me"] });
     },
     onError: (err) => {
@@ -63,9 +70,9 @@ export default function MeCertificatesPage() {
       <header className="flex flex-col gap-1">
         <h2 className="text-xl font-semibold text-slate-900">My certificates</h2>
         <p className="text-sm text-slate-500">
-          Frozen snapshots of what you&rsquo;ve achieved. Generate a new one whenever your
-          numbers move — old share links keep working. Fundraising credits campaigns you
-          created or joined; gifts you give to others don&rsquo;t count toward it.
+          Frozen snapshots of what you&rsquo;ve achieved. Generate a new one whenever your numbers
+          move — old share links keep working. Fundraising credits campaigns you created or joined;
+          gifts you give to others don&rsquo;t count toward it.
         </p>
       </header>
 
@@ -142,9 +149,7 @@ export default function MeCertificatesPage() {
                   <h3 className="text-base font-semibold text-slate-900">{cert.title}</h3>
                   <p className="text-sm text-slate-600">{cert.description}</p>
                   <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                    <span>
-                      Issued {formatDate(cert.issuedAt)}
-                    </span>
+                    <span>Issued {formatDate(cert.issuedAt)}</span>
                     {cert.type === "fundraising" && cert.totalAmount > 0 ? (
                       <span>
                         <Money cents={cert.totalAmount} currency={cert.currency ?? "ETB"} />
@@ -186,10 +191,7 @@ export default function MeCertificatesPage() {
                       </>
                     )}
                   </Button>
-                  <Link
-                    href={`/certificates/${cert.certificateCode}`}
-                    target="_blank"
-                  >
+                  <Link href={`/certificates/${cert.certificateCode}`} target="_blank">
                     <Button size="sm" variant="ghost" className="w-full">
                       <ExternalLink className="h-3.5 w-3.5" />
                       Open page
@@ -218,7 +220,9 @@ function ShareLink({ code }: { code: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      toast.error("We couldn't copy the link automatically. Please press and hold the link to copy it.");
+      toast.error(
+        "We couldn't copy the link automatically. Please press and hold the link to copy it.",
+      );
     }
   };
 

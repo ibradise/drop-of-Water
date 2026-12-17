@@ -39,11 +39,7 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export default function ManageCampaignPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function ManageCampaignPage({ params }: { params: Promise<{ id: string }> }) {
   return <ManageInner params={params} />;
 }
 
@@ -252,17 +248,12 @@ function ManageCampaign({ id }: { id: string }) {
         <CardContent>
           <ul className="divide-y divide-slate-100">
             {c.participants.map((p) => (
-              <li
-                key={p._id}
-                className="flex items-center justify-between gap-3 py-2 text-sm"
-              >
+              <li key={p._id} className="flex items-center justify-between gap-3 py-2 text-sm">
                 <div className="flex min-w-0 flex-col">
                   <span className="break-all font-medium text-slate-900">
                     {p.userId === c.createdBy ? "You (creator)" : p.userId}
                   </span>
-                  <span className="text-xs text-slate-500">
-                    joined {formatDate(p.joinedAt)}
-                  </span>
+                  <span className="text-xs text-slate-500">joined {formatDate(p.joinedAt)}</span>
                 </div>
                 <Badge tone="neutral" className="capitalize">
                   {p.role.replace(/_/g, " ")}
@@ -290,22 +281,20 @@ function ManageCampaign({ id }: { id: string }) {
   );
 }
 
-function SubmitPanel({
-  id,
-  onSubmitted,
-}: {
-  id: string;
-  onSubmitted: () => void;
-}) {
+function SubmitPanel({ id, onSubmitted }: { id: string; onSubmitted: () => void }) {
   const submit = useMutation({
     mutationFn: () => campaignsApi.submit(id),
     onSuccess: () => {
-      toast.success("Your campaign was sent for review. We'll notify you once a manager approves it.");
+      toast.success(
+        "Your campaign was sent for review. We'll notify you once a manager approves it.",
+      );
       onSubmitted();
     },
     onError: (err) => {
       console.error("Submit campaign failed:", err);
-      toast.error("We couldn't submit your campaign for approval. Please try again. If it keeps failing, contact support.");
+      toast.error(
+        "We couldn't submit your campaign for approval. Please try again. If it keeps failing, contact support.",
+      );
     },
   });
   return (
@@ -340,7 +329,9 @@ function JoinPanel({
   const join = useMutation({
     mutationFn: () => campaignsApi.join(id, role),
     onSuccess: () => {
-      toast.success("You're now a co-fundraiser on this campaign. Share it to start raising together.");
+      toast.success(
+        "You're now a co-fundraiser on this campaign. Share it to start raising together.",
+      );
       onJoined();
     },
     onError: (err) => {
@@ -408,7 +399,9 @@ function EditPanel({
         <CardContent className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-slate-900">Need to change something?</h3>
-            <p className="text-xs text-slate-500">You can edit title, story, goal, dates, and more.</p>
+            <p className="text-xs text-slate-500">
+              You can edit title, story, goal, dates, and more.
+            </p>
           </div>
           <Button variant="outline" onClick={() => setOpen(true)}>
             Edit campaign
@@ -551,7 +544,9 @@ function DeletePanel({
     },
     onError: (err) => {
       console.error("Delete campaign failed:", err);
-      toast.error("We couldn't delete this campaign. Please try again. If it keeps failing, contact support.");
+      toast.error(
+        "We couldn't delete this campaign. Please try again. If it keeps failing, contact support.",
+      );
     },
   });
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -561,14 +556,11 @@ function DeletePanel({
         <div>
           <h3 className="text-sm font-semibold text-rose-900">Delete this campaign</h3>
           <p className="text-xs text-rose-700">
-            This removes the campaign from public lists. Donations already made are kept for records.
+            This removes the campaign from public lists. Donations already made are kept for
+            records.
           </p>
         </div>
-        <Button
-          variant="danger"
-          onClick={() => setConfirmOpen(true)}
-          isLoading={remove.isPending}
-        >
+        <Button variant="danger" onClick={() => setConfirmOpen(true)} isLoading={remove.isPending}>
           <Trash2 className="h-4 w-4" />
           Delete
         </Button>

@@ -33,7 +33,12 @@ export function Pager({
         >
           Previous
         </Button>
-        <Button size="sm" variant="outline" disabled={!hasNextPage} onClick={() => onPage(page + 1)}>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={!hasNextPage}
+          onClick={() => onPage(page + 1)}
+        >
           Next
         </Button>
       </div>

@@ -7,20 +7,29 @@ import {
   type CreateCampaignInput,
   type UpdateCampaignInput,
 } from "@/lib/schemas/campaign";
-import { toCampaign, toCampaignList, type RawPaginatedCampaign, type RawCampaign } from "@/lib/transformers/campaign";
+import {
+  toCampaign,
+  toCampaignList,
+  type RawPaginatedCampaign,
+  type RawCampaign,
+} from "@/lib/transformers/campaign";
 
 const paginatedCampaign = paginatedSchema(campaignSchema);
 
 export const campaignsApi = {
   list: (params?: PaginationParams & { status?: string; projectId?: string }) =>
     api
-      .get<RawPaginatedCampaign>("/campaigns", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedCampaign>("/campaigns", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toCampaignList(raw))
       .then((list) => paginatedCampaign.parse(list)),
 
   active: (params?: PaginationParams) =>
     api
-      .get<RawPaginatedCampaign>("/campaigns/active", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedCampaign>("/campaigns/active", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toCampaignList(raw))
       .then((list) => paginatedCampaign.parse(list)),
 

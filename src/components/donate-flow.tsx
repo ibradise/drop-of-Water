@@ -24,9 +24,7 @@ import { Badge } from "@/components/ui/badge";
 const presetAmounts = [100, 250, 500, 1_000, 2_500, 5_000] as const;
 
 const baseSchema = z.object({
-  amount: z
-    .number()
-    .min(1, "Amount must be at least 1 ETB"),
+  amount: z.number().min(1, "Amount must be at least 1 ETB"),
   paymentMethod: z.enum(PAYMENT_METHODS),
   message: z.string().max(1000).optional(),
   isAnonymous: z.boolean(),
@@ -289,10 +287,7 @@ export function DonateFlow({ campaignId }: { campaignId: string }) {
                 ))}
               </div>
               <div>
-                <label
-                  htmlFor="amount"
-                  className="mb-1 block text-sm font-medium text-slate-700"
-                >
+                <label htmlFor="amount" className="mb-1 block text-sm font-medium text-slate-700">
                   Or enter an amount in ETB
                 </label>
                 <div className="flex items-center gap-2">
@@ -316,9 +311,9 @@ export function DonateFlow({ campaignId }: { campaignId: string }) {
                 <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                   <Info className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
                   <p>
-                    Gifts of {formatSmallestUnit(HIGH_VALUE_DONATION_THRESHOLD, "ETB")} or more
-                    are reviewed by our finance team after the gateway captures the
-                    payment. You will still be charged immediately.
+                    Gifts of {formatSmallestUnit(HIGH_VALUE_DONATION_THRESHOLD, "ETB")} or more are
+                    reviewed by our finance team after the gateway captures the payment. You will
+                    still be charged immediately.
                   </p>
                 </div>
               ) : null}
@@ -339,9 +334,7 @@ export function DonateFlow({ campaignId }: { campaignId: string }) {
                     <label
                       key={m}
                       className={`flex items-center gap-3 rounded-lg border px-3 py-3 text-sm transition-colors ${
-                        itemDisabled
-                          ? "cursor-not-allowed opacity-60"
-                          : "cursor-pointer"
+                        itemDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
                       } ${
                         paymentMethod === m
                           ? "border-sky-500 bg-sky-50/60"
@@ -367,13 +360,12 @@ export function DonateFlow({ campaignId }: { campaignId: string }) {
               </div>
               {!zeffyAvailable ? (
                 <p className="text-xs text-slate-500">
-                  Zeffy is only available for campaigns priced in USD or CAD —
-                  this campaign is in {campaign.currency}.
+                  Zeffy is only available for campaigns priced in USD or CAD — this campaign is in{" "}
+                  {campaign.currency}.
                 </p>
               ) : paymentMethod === "zeffy" ? (
                 <p className="text-xs text-slate-500">
-                  Zeffy only accepts USD or CAD. Use the same email on the form as on
-                  this donation.
+                  Zeffy only accepts USD or CAD. Use the same email on the form as on this donation.
                 </p>
               ) : null}
             </CardContent>
@@ -384,8 +376,7 @@ export function DonateFlow({ campaignId }: { campaignId: string }) {
               <CardHeader>
                 <CardTitle className="text-base">Your details</CardTitle>
                 <CardDescription>
-                  Optional for small gifts. Required for gifts at or above the review
-                  threshold.
+                  Optional for small gifts. Required for gifts at or above the review threshold.
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -486,17 +477,14 @@ export function DonateFlow({ campaignId }: { campaignId: string }) {
                   {donorName ?? "Anonymous"}{" "}
                   {isAnonymous ? <span className="text-xs">(hidden publicly)</span> : null}
                 </span>
-                {donorEmail ? (
-                  <span className="text-xs text-slate-500">{donorEmail}</span>
-                ) : null}
+                {donorEmail ? <span className="text-xs text-slate-500">{donorEmail}</span> : null}
               </div>
             ) : null}
             <div className="border-t border-slate-100 pt-3 text-xs text-slate-500">
               <p className="inline-flex items-start gap-1.5">
                 <ShieldCheck className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
-                Your donation is created as <em>pending</em> until the gateway
-                confirms capture. Only then does it count toward the campaign
-                total.
+                Your donation is created as <em>pending</em> until the gateway confirms capture.
+                Only then does it count toward the campaign total.
               </p>
             </div>
           </CardContent>

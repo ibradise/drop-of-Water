@@ -1,13 +1,31 @@
 import { api } from "@/lib/api/client";
 import { paginatedSchema } from "@/lib/schemas/pagination";
-import { adminReviewQueueSchema, adminDashboardSummarySchema, type AdminDashboardSummary } from "@/lib/schemas/admin";
+import {
+  adminReviewQueueSchema,
+  adminDashboardSummarySchema,
+  type AdminDashboardSummary,
+} from "@/lib/schemas/admin";
 import { campaignSchema } from "@/lib/schemas/campaign";
 import { donationSchema, reviewDonationSchema } from "@/lib/schemas/donation";
-import { impactUpdateSchema, approveImpactUpdateSchema, rejectImpactUpdateSchema } from "@/lib/schemas/impact-update";
+import {
+  impactUpdateSchema,
+  approveImpactUpdateSchema,
+  rejectImpactUpdateSchema,
+} from "@/lib/schemas/impact-update";
 import { projectSchema } from "@/lib/schemas/project";
 import { toCampaignList, type RawPaginatedCampaign } from "@/lib/transformers/campaign";
-import { toDonation, toDonationList, type RawDonation, type RawPaginatedDonation } from "@/lib/transformers/donation";
-import { toImpactUpdate, toImpactUpdateList, type RawImpactUpdate, type RawPaginatedImpactUpdate } from "@/lib/transformers/impact-update";
+import {
+  toDonation,
+  toDonationList,
+  type RawDonation,
+  type RawPaginatedDonation,
+} from "@/lib/transformers/donation";
+import {
+  toImpactUpdate,
+  toImpactUpdateList,
+  type RawImpactUpdate,
+  type RawPaginatedImpactUpdate,
+} from "@/lib/transformers/impact-update";
 import { toProjectList, type RawPaginatedProject } from "@/lib/transformers/project";
 
 const paginatedProject = paginatedSchema(projectSchema);
@@ -17,11 +35,15 @@ const paginatedImpactUpdate = paginatedSchema(impactUpdateSchema);
 
 export const adminApi = {
   dashboardSummary: () =>
-    api.get<AdminDashboardSummary>("/admin/dashboard/summary").then((data) => adminDashboardSummarySchema.parse(data)),
+    api
+      .get<AdminDashboardSummary>("/admin/dashboard/summary")
+      .then((data) => adminDashboardSummarySchema.parse(data)),
 
   reviewQueue: (params?: { page?: number; limit?: number }) =>
     api
-      .get<AdminReviewQueueRaw>("/admin/review-queue", { query: params as Record<string, unknown> | undefined })
+      .get<AdminReviewQueueRaw>("/admin/review-queue", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => ({
         donations: toDonationList(raw.donations),
         impactUpdates: toImpactUpdateList(raw.impactUpdates),
@@ -30,30 +52,34 @@ export const adminApi = {
 
   projects: (params?: { page?: number; limit?: number; status?: string }) =>
     api
-      .get<RawPaginatedProject>("/admin/projects", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedProject>("/admin/projects", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toProjectList(raw))
       .then((data) => paginatedProject.parse(data)),
 
   campaigns: (params?: { page?: number; limit?: number; status?: string; projectId?: string }) =>
     api
-      .get<RawPaginatedCampaign>("/admin/campaigns", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedCampaign>("/admin/campaigns", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toCampaignList(raw))
       .then((data) => paginatedCampaign.parse(data)),
 
-  donations: (
-    params?: {
-      page?: number;
-      limit?: number;
-      status?: string;
-      paymentMethod?: string;
-      campaignId?: string;
-      projectId?: string;
-      highValue?: boolean;
-      minAmount?: number;
-    },
-  ) =>
+  donations: (params?: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    paymentMethod?: string;
+    campaignId?: string;
+    projectId?: string;
+    highValue?: boolean;
+    minAmount?: number;
+  }) =>
     api
-      .get<RawPaginatedDonation>("/admin/donations", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedDonation>("/admin/donations", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toDonationList(raw))
       .then((data) => paginatedDonation.parse(data)),
 

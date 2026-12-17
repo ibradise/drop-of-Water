@@ -16,10 +16,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
       ? Math.min(100, Math.round((campaign.currentAmount / campaign.goalAmount) * 100))
       : 0;
   return (
-    <Link
-      href={`/campaigns/${campaign._id}`}
-      className="group block focus:outline-none"
-    >
+    <Link href={`/campaigns/${campaign._id}`} className="group block focus:outline-none">
       <Card className="h-full overflow-hidden">
         <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
           {campaign.photos[0] ? (
@@ -45,13 +42,9 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
           ) : null}
         </div>
         <CardHeader>
-          <CardTitle className="line-clamp-2 group-hover:text-sky-700">
-            {campaign.title}
-          </CardTitle>
+          <CardTitle className="line-clamp-2 group-hover:text-sky-700">{campaign.title}</CardTitle>
           {campaign.summary ? (
-            <CardDescription className="line-clamp-2">
-              {campaign.summary}
-            </CardDescription>
+            <CardDescription className="line-clamp-2">{campaign.summary}</CardDescription>
           ) : null}
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
@@ -61,8 +54,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
               <Money cents={campaign.currentAmount} currency={campaign.currency} />
             </span>
             <span className="text-xs text-slate-500">
-              {percent}% of{" "}
-              <Money cents={campaign.goalAmount} currency={campaign.currency} />
+              {percent}% of <Money cents={campaign.goalAmount} currency={campaign.currency} />
             </span>
           </div>
           {campaign.participants.length > 0 ? (

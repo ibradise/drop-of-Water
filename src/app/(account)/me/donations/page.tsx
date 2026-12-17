@@ -25,19 +25,15 @@ export default function MeDonationsPage() {
 
   // The backend does not support server-side filtering here, so filter the
   // fetched page client-side.
-  const items = (donationsQ.data?.data ?? []).filter(
-    (d) => !status || d.status === status,
-  );
+  const items = (donationsQ.data?.data ?? []).filter((d) => !status || d.status === status);
 
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-          My donations
-        </h2>
+        <h2 className="text-xl font-semibold tracking-tight text-slate-900">My donations</h2>
         <p className="text-sm text-slate-500">
-          Your gift history. High-value gifts (≥ 5,000 ETB) are reviewed by our
-          finance team after capture.
+          Your gift history. High-value gifts (≥ 5,000 ETB) are reviewed by our finance team after
+          capture.
         </p>
       </header>
 
@@ -46,11 +42,7 @@ export default function MeDonationsPage() {
           All
         </FilterChip>
         {DONATION_STATUSES.map((s) => (
-          <FilterChip
-            key={s}
-            active={status === s}
-            onClick={() => setStatus(s)}
-          >
+          <FilterChip key={s} active={status === s} onClick={() => setStatus(s)}>
             {s.replace(/_/g, " ")}
           </FilterChip>
         ))}
@@ -99,9 +91,7 @@ export default function MeDonationsPage() {
                 <div className="flex flex-col gap-0.5">
                   <div className="flex items-center gap-2">
                     <DonationStatusBadge status={d.status} />
-                    {d.requiresManualReview ? (
-                      <Badge tone="warning">high-value</Badge>
-                    ) : null}
+                    {d.requiresManualReview ? <Badge tone="warning">high-value</Badge> : null}
                   </div>
                   <div className="text-sm font-medium text-slate-900">
                     {d.donorSnapshot?.name ?? "You"}{" "}
@@ -141,10 +131,7 @@ function CampaignLink({ id }: { id: string }) {
   });
   if (isError) return <span className="font-medium text-slate-500">Unknown campaign</span>;
   return (
-    <Link
-      href={`/campaigns/${id}`}
-      className="font-medium text-sky-700 hover:text-sky-800"
-    >
+    <Link href={`/campaigns/${id}`} className="font-medium text-sky-700 hover:text-sky-800">
       {data?.title ?? "Loading…"}
     </Link>
   );

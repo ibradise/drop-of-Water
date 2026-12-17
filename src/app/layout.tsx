@@ -26,14 +26,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    "water",
-    "Ethiopia",
-    "crowdfunding",
-    "nonprofit",
-    "water projects",
-    "donations",
-  ],
+  keywords: ["water", "Ethiopia", "crowdfunding", "nonprofit", "water projects", "donations"],
   authors: [{ name: SITE_NAME }],
   alternates: { canonical: "/" },
   openGraph: {
@@ -59,24 +52,15 @@ export const viewport: Viewport = {
   themeColor: "#0ea5e9",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
         <QueryProvider>
           <AuthProvider>
             <SiteHeader />
             <main className="flex-1 overflow-x-clip">
-              <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-                {children}
-              </div>
+              <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">{children}</div>
             </main>
             <SiteFooter />
             <Toaster richColors position="top-right" />

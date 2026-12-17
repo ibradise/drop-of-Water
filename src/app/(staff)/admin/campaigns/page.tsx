@@ -4,7 +4,16 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Check, ChevronDown, ChevronRight, ChevronUp, Filter, Pencil, Trash2, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  Filter,
+  Pencil,
+  Trash2,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import { adminApi } from "@/lib/api/admin";
 import { campaignsApi } from "@/lib/api/campaigns";
@@ -85,9 +94,11 @@ function AdminCampaignsInner() {
       toast.error("We couldn't send this campaign back to draft. Please try again.");
     },
   });
-  const [confirmAction, setConfirmAction] = useState<
-    null | { id: string; title: string; approve: boolean }
-  >(null);
+  const [confirmAction, setConfirmAction] = useState<null | {
+    id: string;
+    title: string;
+    approve: boolean;
+  }>(null);
   const [managingId, setManagingId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
@@ -183,17 +194,12 @@ function AdminCampaignsInner() {
           <ul className="divide-y divide-slate-100">
             {q.data.data.map((c) => (
               <li key={c._id} className="flex items-center justify-between gap-3 px-5 py-3">
-                <Link
-                  href={`/campaigns/${c._id}`}
-                  className="min-w-0 flex-1"
-                >
+                <Link href={`/campaigns/${c._id}`} className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <CampaignStatusBadge status={c.status} />
                     {c.joinable ? <Badge tone="neutral">joinable</Badge> : null}
                   </div>
-                  <div className="mt-1 truncate text-sm font-medium text-slate-900">
-                    {c.title}
-                  </div>
+                  <div className="mt-1 truncate text-sm font-medium text-slate-900">{c.title}</div>
                   <div className="mt-0.5 text-xs text-slate-500">
                     <Money cents={c.currentAmount} currency={c.currency} /> of{" "}
                     <Money cents={c.goalAmount} currency={c.currency} />
@@ -292,9 +298,7 @@ function AdminCampaignsInner() {
         description={
           confirmAction
             ? `"${confirmAction.title}" will be ${
-                confirmAction.approve
-                  ? "activated and shown publicly."
-                  : "sent back to draft."
+                confirmAction.approve ? "activated and shown publicly." : "sent back to draft."
               }`
             : undefined
         }
@@ -367,7 +371,13 @@ function CampaignManagePanel({
           <label htmlFor="cm-title" className="mb-1 block text-sm font-medium text-slate-700">
             Title
           </label>
-          <input id="cm-title" type="text" value={title} onChange={(e) => setTitle(e.target.value)} className={inputCls} />
+          <input
+            id="cm-title"
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className={inputCls}
+          />
         </div>
         <div>
           <label htmlFor="cm-goal" className="mb-1 block text-sm font-medium text-slate-700">
@@ -387,19 +397,38 @@ function CampaignManagePanel({
           <label htmlFor="cm-summary" className="mb-1 block text-sm font-medium text-slate-700">
             Summary
           </label>
-          <input id="cm-summary" type="text" maxLength={500} value={summary} onChange={(e) => setSummary(e.target.value)} className={inputCls} />
+          <input
+            id="cm-summary"
+            type="text"
+            maxLength={500}
+            value={summary}
+            onChange={(e) => setSummary(e.target.value)}
+            className={inputCls}
+          />
         </div>
         <div>
           <label htmlFor="cm-start" className="mb-1 block text-sm font-medium text-slate-700">
             Start date
           </label>
-          <input id="cm-start" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={inputCls} />
+          <input
+            id="cm-start"
+            type="date"
+            value={startDate}
+            onChange={(e) => setStartDate(e.target.value)}
+            className={inputCls}
+          />
         </div>
         <div>
           <label htmlFor="cm-end" className="mb-1 block text-sm font-medium text-slate-700">
             End date
           </label>
-          <input id="cm-end" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={inputCls} />
+          <input
+            id="cm-end"
+            type="date"
+            value={endDate}
+            onChange={(e) => setEndDate(e.target.value)}
+            className={inputCls}
+          />
         </div>
       </div>
       <label className="flex items-center gap-2 text-sm text-slate-700">

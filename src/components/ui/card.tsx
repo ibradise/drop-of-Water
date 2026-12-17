@@ -24,16 +24,9 @@ export function CardHeader({ children, className, ...rest }: HTMLAttributes<HTML
   );
 }
 
-export function CardTitle({
-  children,
-  className,
-  ...rest
-}: HTMLAttributes<HTMLHeadingElement>) {
+export function CardTitle({ children, className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h2
-      className={cn("text-lg font-semibold tracking-tight text-slate-900", className)}
-      {...rest}
-    >
+    <h2 className={cn("text-lg font-semibold tracking-tight text-slate-900", className)} {...rest}>
       {children}
     </h2>
   );
@@ -74,9 +67,7 @@ export function EmptyState({
     <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
       {icon ? <div className="text-slate-400">{icon}</div> : null}
       <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-      {description ? (
-        <p className="max-w-md text-sm text-slate-500">{description}</p>
-      ) : null}
+      {description ? <p className="max-w-md text-sm text-slate-500">{description}</p> : null}
       {action ? <div className="mt-1">{action}</div> : null}
     </div>
   );

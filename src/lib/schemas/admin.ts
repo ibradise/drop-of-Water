@@ -9,12 +9,10 @@ import { paginatedSchema } from "@/lib/schemas/pagination";
 // map non-finite to 0 so one bad aggregate can never blank the dashboard.
 // Absurd-but-finite values pass through untouched so bad backend data stays
 // visible instead of being silently zeroed.
-export const aggregateNumber = z
-  .union([z.number(), z.string()])
-  .transform((v) => {
-    const n = typeof v === "string" ? Number(v) : v;
-    return Number.isFinite(n) ? Math.trunc(n) : 0;
-  });
+export const aggregateNumber = z.union([z.number(), z.string()]).transform((v) => {
+  const n = typeof v === "string" ? Number(v) : v;
+  return Number.isFinite(n) ? Math.trunc(n) : 0;
+});
 
 export const adminDashboardSummarySchema = z.object({
   projects: z.object({

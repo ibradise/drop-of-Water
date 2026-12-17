@@ -10,7 +10,12 @@ import {
   type MilestoneInput,
   type ProofOfImpact,
 } from "@/lib/schemas/project";
-import { toProject, toProjectList, type RawPaginatedProject, type RawProject } from "@/lib/transformers/project";
+import {
+  toProject,
+  toProjectList,
+  type RawPaginatedProject,
+  type RawProject,
+} from "@/lib/transformers/project";
 
 const paginatedProject = paginatedSchema(projectSchema);
 
@@ -32,13 +37,17 @@ function wrapItems<T>(body: T | T[] | { items: T[] }): { items: T[] } {
 export const projectsApi = {
   list: (params?: PaginationParams & { status?: string }) =>
     api
-      .get<RawPaginatedProject>("/projects", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedProject>("/projects", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toProjectList(raw))
       .then((list) => paginatedProject.parse(list)),
 
   fundable: (params?: PaginationParams) =>
     api
-      .get<RawPaginatedProject>("/projects/fundable", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedProject>("/projects/fundable", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toProjectList(raw))
       .then((list) => paginatedProject.parse(list)),
 

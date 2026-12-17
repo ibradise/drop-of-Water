@@ -2,26 +2,28 @@ import { z } from "zod";
 import { CERTIFICATE_TYPES, BADGE_LEVELS } from "@/lib/enums";
 import type { Certificate } from "@/lib/schemas/certificate";
 
-export const rawCertificateSchema = z.object({
-  id: z.string(),
-  type: z.enum(CERTIFICATE_TYPES),
-  title: z.string(),
-  description: z.string(),
-  badgeLevel: z.enum(BADGE_LEVELS),
-  recipient: z.object({
-    id: z.string().optional(),
-    name: z.string(),
-  }),
-  totalAmount: z.number().int().min(0),
-  totalHours: z.number().int().min(0),
-  currency: z.string().nullable(),
-  relatedCampaignIds: z.array(z.string()),
-  certificateCode: z.string(),
-  isPublic: z.boolean().optional(),
-  issuedAt: z.string(),
-  version: z.number().int().min(1),
-  supersededAt: z.string().nullable().optional(),
-}).passthrough();
+export const rawCertificateSchema = z
+  .object({
+    id: z.string(),
+    type: z.enum(CERTIFICATE_TYPES),
+    title: z.string(),
+    description: z.string(),
+    badgeLevel: z.enum(BADGE_LEVELS),
+    recipient: z.object({
+      id: z.string().optional(),
+      name: z.string(),
+    }),
+    totalAmount: z.number().int().min(0),
+    totalHours: z.number().int().min(0),
+    currency: z.string().nullable(),
+    relatedCampaignIds: z.array(z.string()),
+    certificateCode: z.string(),
+    isPublic: z.boolean().optional(),
+    issuedAt: z.string(),
+    version: z.number().int().min(1),
+    supersededAt: z.string().nullable().optional(),
+  })
+  .passthrough();
 
 export type RawCertificate = z.infer<typeof rawCertificateSchema>;
 

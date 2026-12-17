@@ -17,9 +17,16 @@ import {
 const paginatedCertificate = paginatedSchema(certificateSchema);
 
 export const certificatesApi = {
-  mine: (params?: PaginationParams & { type?: "fundraising" | "volunteer_time"; includeSuperseded?: boolean }) =>
+  mine: (
+    params?: PaginationParams & {
+      type?: "fundraising" | "volunteer_time";
+      includeSuperseded?: boolean;
+    },
+  ) =>
     api
-      .get<RawPaginatedCertificate>("/certificates/me", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedCertificate>("/certificates/me", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toCertificateList(raw))
       .then((list) => paginatedCertificate.parse(list)),
 

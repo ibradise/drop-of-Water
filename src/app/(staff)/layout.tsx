@@ -19,7 +19,11 @@ const ALL_TABS = [
   { href: "/admin/campaigns", label: "Campaigns", cap: "isCampaignManager" as const },
   { href: "/admin/sponsorships", label: "Sponsors", cap: "isSponsorshipManager" as const },
   { href: "/admin/donations", label: "Donations", cap: "isFinance" as const },
-  { href: "/admin/impact-updates/pending", label: "Pending updates", cap: "isContentManager" as const },
+  {
+    href: "/admin/impact-updates/pending",
+    label: "Pending updates",
+    cap: "isContentManager" as const,
+  },
   { href: "/admin/users", label: "Users", cap: "isSystemAdmin" as const },
 ];
 
@@ -54,9 +58,7 @@ export default function StaffLayout({ children }: { children: ReactNode }) {
             <CardTitle>You don&apos;t have staff access yet</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-2 text-sm text-slate-700">
-            <p>
-              These tools are for program, finance, and system staff.
-            </p>
+            <p>These tools are for program, finance, and system staff.</p>
             <p className="text-slate-500">
               Ask your administrator to give you access, then try again.
             </p>
@@ -77,14 +79,11 @@ export default function StaffLayout({ children }: { children: ReactNode }) {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">Admin</h1>
-        <p className="text-slate-600">
-          Signed in as {state.user.name} · staff tools
-        </p>
+        <p className="text-slate-600">Signed in as {state.user.name} · staff tools</p>
       </header>
       <nav className="flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-sm">
         {tabs.map((t) => {
-          const active =
-            t.href === "/admin" ? pathname === "/admin" : pathname.startsWith(t.href);
+          const active = t.href === "/admin" ? pathname === "/admin" : pathname.startsWith(t.href);
           return (
             <Link
               key={t.href}

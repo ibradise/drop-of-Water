@@ -21,9 +21,7 @@ export function ErrorFallback({
         <AlertTriangle className="h-8 w-8" />
       </div>
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          {title}
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
         <p className="mt-2 max-w-md text-slate-600">{description}</p>
         {digest ? <p className="mt-2 text-xs text-slate-400">Reference: {digest}</p> : null}
       </div>

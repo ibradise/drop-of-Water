@@ -26,8 +26,8 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Se
           Active campaigns raising real money for real wells.
         </h1>
         <p className="max-w-2xl text-slate-600">
-          Active fundraisers by students, chapters, volunteers, and corporate
-          partners. Pick one to read the story, see sponsors, and donate.
+          Active fundraisers by students, chapters, volunteers, and corporate partners. Pick one to
+          read the story, see sponsors, and donate.
         </p>
       </header>
       <CampaignsList initialStatus={initialStatus} />

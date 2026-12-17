@@ -42,7 +42,9 @@ export const createCampaignSchema = z
     title: z.string().min(1).max(200),
     summary: z.string().max(500).optional(),
     story: z.string().optional(),
-    goalAmount: z.union([z.number(), z.string()]).transform(v => typeof v === 'string' ? parseFloat(v) : v),
+    goalAmount: z
+      .union([z.number(), z.string()])
+      .transform((v) => (typeof v === "string" ? parseFloat(v) : v)),
     currency: z.string().length(3).optional(),
     dropsGoal: z.number().int().min(0).optional(),
     startDate: z.string().optional(),

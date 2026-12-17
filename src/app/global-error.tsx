@@ -24,8 +24,7 @@ export default function GlobalError({
           justifyContent: "center",
           background: "#f8fafc",
           color: "#0f172a",
-          fontFamily:
-            "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
         }}
       >
         <main style={{ maxWidth: "32rem", padding: "2rem", textAlign: "center" }}>
@@ -45,12 +44,9 @@ export default function GlobalError({
           >
             !
           </div>
-          <h1 style={{ margin: "0 0 0.5rem", fontSize: "1.5rem" }}>
-            Something went wrong
-          </h1>
+          <h1 style={{ margin: "0 0 0.5rem", fontSize: "1.5rem" }}>Something went wrong</h1>
           <p style={{ margin: "0 0 1.5rem", color: "#475569", lineHeight: 1.6 }}>
-            An unexpected error stopped the application from loading. Please try
-            again.
+            An unexpected error stopped the application from loading. Please try again.
           </p>
           <button
             type="button"

@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   GoogleAuthProvider,
@@ -105,24 +113,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const signInWithEmail = useCallback(
-    async (email: string, password: string) => {
-      const auth = getFirebaseAuth();
-      if (!auth) throw new Error("Firebase is not configured");
-      await signInWithEmailAndPassword(auth, email, password);
-    },
-    [],
-  );
+  const signInWithEmail = useCallback(async (email: string, password: string) => {
+    const auth = getFirebaseAuth();
+    if (!auth) throw new Error("Firebase is not configured");
+    await signInWithEmailAndPassword(auth, email, password);
+  }, []);
 
-  const signUpWithEmail = useCallback(
-    async (email: string, password: string) => {
-      const auth = getFirebaseAuth();
-      if (!auth) throw new Error("Firebase is not configured");
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
-      return cred.user;
-    },
-    [],
-  );
+  const signUpWithEmail = useCallback(async (email: string, password: string) => {
+    const auth = getFirebaseAuth();
+    if (!auth) throw new Error("Firebase is not configured");
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    return cred.user;
+  }, []);
 
   const signInWithGoogle = useCallback(async () => {
     const auth = getFirebaseAuth();

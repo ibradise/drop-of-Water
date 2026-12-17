@@ -56,9 +56,7 @@ export default function AdminDonationsPage() {
       <header className="flex items-end justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold text-slate-900">Donations</h2>
-          <p className="text-sm text-slate-500">
-            All donations, with finance filters.
-          </p>
+          <p className="text-sm text-slate-500">All donations, with finance filters.</p>
         </div>
       </header>
 
@@ -167,20 +165,14 @@ export default function AdminDonationsPage() {
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center gap-2">
                       <DonationStatusBadge status={d.status} />
-                      {d.requiresManualReview ? (
-                        <Badge tone="warning">high-value</Badge>
-                      ) : null}
+                      {d.requiresManualReview ? <Badge tone="warning">high-value</Badge> : null}
                     </div>
                     <div className="text-sm font-medium text-slate-900">
                       {d.donorSnapshot?.name ?? "Anonymous"}{" "}
                       <span className="text-slate-500">·</span>{" "}
-                      <span className="capitalize text-slate-500">
-                        {d.paymentMethod}
-                      </span>
+                      <span className="capitalize text-slate-500">{d.paymentMethod}</span>
                     </div>
-                    <div className="text-xs text-slate-500">
-                      {formatDateTime(d.createdAt)}
-                    </div>
+                    <div className="text-xs text-slate-500">{formatDateTime(d.createdAt)}</div>
                   </div>
                   <div className="flex items-center gap-2">
                     <Money cents={d.amount} currency={d.currency} className="text-sm" />

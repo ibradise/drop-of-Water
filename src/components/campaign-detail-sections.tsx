@@ -8,10 +8,18 @@ import { ProgressBar } from "@/components/progress-bar";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-export function CampaignHero({ campaign, joinHref }: { campaign: Campaign; joinHref: string | null }) {
+export function CampaignHero({
+  campaign,
+  joinHref,
+}: {
+  campaign: Campaign;
+  joinHref: string | null;
+}) {
   const end = campaign.endDate ? new Date(campaign.endDate) : null;
   const now = new Date();
-  const daysLeft = end ? Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86_400_000)) : null;
+  const daysLeft = end
+    ? Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86_400_000))
+    : null;
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr]">
       <div className="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/60">
@@ -39,9 +47,7 @@ export function CampaignHero({ campaign, joinHref }: { campaign: Campaign; joinH
         <h1 className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           {campaign.title}
         </h1>
-        {campaign.summary ? (
-          <p className="text-lg text-slate-600">{campaign.summary}</p>
-        ) : null}
+        {campaign.summary ? <p className="text-lg text-slate-600">{campaign.summary}</p> : null}
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between text-sm">
             <span className="font-semibold text-slate-900">
@@ -97,9 +103,7 @@ export function CampaignStory({ campaign }: { campaign: Campaign }) {
   if (!campaign.story) return null;
   return (
     <section>
-      <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">
-        The story
-      </h2>
+      <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">The story</h2>
       <Card>
         <CardContent className="prose prose-slate max-w-none whitespace-pre-line text-slate-700">
           {campaign.story}
@@ -125,9 +129,7 @@ export function CampaignSponsors({
   if (sponsors.length === 0) return null;
   return (
     <section>
-      <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">
-        Sponsors
-      </h2>
+      <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">Sponsors</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         {sponsors.map((s) => (
           <Card key={s._id}>
@@ -147,14 +149,10 @@ export function CampaignSponsors({
                   <h3 className="truncate text-base font-semibold text-slate-900">
                     {s.corporateName}
                   </h3>
-                  <p className="text-xs capitalize text-slate-500">
-                    {s.type.replace(/_/g, " ")}
-                  </p>
+                  <p className="text-xs capitalize text-slate-500">{s.type.replace(/_/g, " ")}</p>
                 </div>
               </div>
-              {s.message ? (
-                <p className="text-sm text-slate-600">{s.message}</p>
-              ) : null}
+              {s.message ? <p className="text-sm text-slate-600">{s.message}</p> : null}
               {s.amount != null ? (
                 <div className="border-t border-slate-100 pt-2 text-sm font-semibold text-sky-700">
                   <Money cents={s.amount} currency={s.currency} />
@@ -192,9 +190,7 @@ export function CampaignDonors({
   if (isLoading) {
     return (
       <section>
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">
-          Recent donors
-        </h2>
+        <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">Recent donors</h2>
         <div className="space-y-2">
           {Array.from({ length: 3 }, (_, i) => (
             <div key={i} className="h-12 animate-pulse rounded-lg bg-slate-100" />
@@ -206,9 +202,7 @@ export function CampaignDonors({
   if (isError) {
     return (
       <section>
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">
-          Recent donors
-        </h2>
+        <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">Recent donors</h2>
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-sm text-slate-500">Couldn&apos;t load donors.</p>
           {onRetry ? (
@@ -223,9 +217,7 @@ export function CampaignDonors({
   if (donations.length === 0) {
     return (
       <section>
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">
-          Recent donors
-        </h2>
+        <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">Recent donors</h2>
         <p className="text-sm text-slate-500">No donations yet. Be the first to give.</p>
       </section>
     );
@@ -233,9 +225,7 @@ export function CampaignDonors({
   return (
     <section>
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-          Recent donors
-        </h2>
+        <h2 className="text-xl font-semibold tracking-tight text-slate-900">Recent donors</h2>
         <span className="text-xs text-slate-500">
           Showing {donations.length} of {totalCount}
         </span>
@@ -243,17 +233,12 @@ export function CampaignDonors({
       <Card>
         <ul className="divide-y divide-slate-100">
           {donations.map((d) => (
-            <li
-              key={d._id}
-              className="flex items-center justify-between gap-4 px-5 py-3 text-sm"
-            >
+            <li key={d._id} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
               <div className="flex flex-col">
                 <span className="font-medium text-slate-900">
                   {d.donorSnapshot?.name ?? "Anonymous"}
                 </span>
-                <span className="text-xs text-slate-500">
-                  {formatDate(d.createdAt)}
-                </span>
+                <span className="text-xs text-slate-500">{formatDate(d.createdAt)}</span>
               </div>
               <Money cents={d.amount} currency={d.currency || currency} />
             </li>

@@ -57,13 +57,15 @@ export function ConfirmDialog({
         if (e.key === "Escape" && !isPending) close();
       }}
     >
-      <div className="absolute inset-0 bg-slate-900/50" onClick={() => !isPending && close()} aria-hidden />
+      <div
+        className="absolute inset-0 bg-slate-900/50"
+        onClick={() => !isPending && close()}
+        aria-hidden
+      />
       <div className="relative flex w-full max-w-md flex-col gap-4 rounded-2xl bg-white p-6 shadow-xl">
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-slate-900">{title}</h2>
-          {description ? (
-            <p className="mt-1 text-sm text-slate-600">{description}</p>
-          ) : null}
+          {description ? <p className="mt-1 text-sm text-slate-600">{description}</p> : null}
         </div>
         {reasonLabel ? (
           <div>

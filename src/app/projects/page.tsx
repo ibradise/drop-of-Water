@@ -26,9 +26,8 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
           Real wells. Real water. Real communities.
         </h1>
         <p className="max-w-2xl text-slate-600">
-          Every project is a real water-infrastructure initiative on the
-          ground — wells, boreholes, and spring protection. Pick one to see
-          its story, milestones, and proof of impact.
+          Every project is a real water-infrastructure initiative on the ground — wells, boreholes,
+          and spring protection. Pick one to see its story, milestones, and proof of impact.
         </p>
       </header>
       <ProjectsList initialStatus={initialStatus} />
