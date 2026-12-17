@@ -242,3 +242,18 @@
 - `/admin/impact-updates/pending` — list with approve/reject actions.
 - Project management screen (add milestones, cost items, photos, proofs).
 - All gated by `program_director` / `finance_admin` / `system_admin`.
+
+## Test and CI setup (branch `chore/test-and-ci-setup`)
+
+### Done
+- Added Vitest, Testing Library, MSW, Prettier, and coverage tooling.
+- All 25 test files (153 tests, 6 known-bug todos) live in `tests/` outside `src/`.
+- Added scripts: `typecheck`, `format`, `format:check`, `test`, `test:watch`, `test:coverage`.
+- Added CI workflow `.github/workflows/ci.yml`: lint, format check, type-check, tests with coverage, build.
+- Ran Prettier on `src/` once (formatting only, no behavior change).
+- Verified locally: lint, format check, type-check, tests (86.8% statements), build all pass.
+
+### Next
+- Push branch, open PR, let CI pass.
+- Enable branch protection on `main` (require PR, require CI checks, block direct pushes).
+- Fix the critical audit issues, including the donate-flow guest threshold bug.
