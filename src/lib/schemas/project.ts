@@ -47,22 +47,26 @@ export const projectSchema = z.object({
   beneficiaryCount: z.number().int().min(0).optional(),
   estimatedPeopleServed: z.number().int().min(0).optional(),
   status: z.enum(PROJECT_STATUSES),
-  milestones: z.array(z.object({
-    _id: z.string().optional(),
-    title: z.string().min(3).max(200),
-    description: z.string().max(2000).optional(),
-    status: z.string().default("pending"),
-    completedAt: z.string().nullable().optional(),
-    verifiedBy: z.string().nullable().optional(),
-  })),
+  milestones: z.array(
+    z.object({
+      _id: z.string().optional(),
+      title: z.string().min(3).max(200),
+      description: z.string().max(2000).optional(),
+      status: z.string().default("pending"),
+      completedAt: z.string().nullable().optional(),
+      verifiedBy: z.string().nullable().optional(),
+    }),
+  ),
   photos: z.array(z.string().url()),
-  proofOfImpact: z.array(z.object({
-    _id: z.string().optional(),
-    type: z.string().min(1).max(50),
-    url: z.string().url(),
-    uploadedBy: z.string().optional(),
-    date: z.string().optional(),
-  })),
+  proofOfImpact: z.array(
+    z.object({
+      _id: z.string().optional(),
+      type: z.string().min(1).max(50),
+      url: z.string().url(),
+      uploadedBy: z.string().optional(),
+      date: z.string().optional(),
+    }),
+  ),
   createdBy: z.string(),
   updatedBy: z.string().nullable(),
   deletedAt: z.string().nullable().optional(),
@@ -78,7 +82,9 @@ export const createProjectSchema = z
     fullDescription: z.string().optional(),
     location: locationSchema.optional(),
     gpsCoordinates: z.string().max(200).optional(),
-    budget: z.union([z.number(), z.string()]).transform(v => typeof v === 'string' ? parseFloat(v) : v),
+    budget: z
+      .union([z.number(), z.string()])
+      .transform((v) => (typeof v === "string" ? parseFloat(v) : v)),
     currency: z.string().length(3).optional(),
     beneficiaryCount: z.number().int().min(0).optional(),
     estimatedPeopleServed: z.number().int().min(0).optional(),

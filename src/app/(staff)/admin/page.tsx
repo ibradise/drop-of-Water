@@ -4,7 +4,14 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { ArrowRight, Droplets, FileText, Heart, TrendingUp, Users } from "lucide-react";
 import { adminApi } from "@/lib/api/admin";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, EmptyState } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  EmptyState,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Money } from "@/components/ui/money";
@@ -41,7 +48,11 @@ export default function AdminDashboardPage() {
           icon={<FileText className="h-4 w-4" />}
           label="Pending review"
           value={s.donations.pendingManualReview + s.impactUpdates.pendingApproval}
-          tone={s.donations.pendingManualReview + s.impactUpdates.pendingApproval > 0 ? "warning" : "success"}
+          tone={
+            s.donations.pendingManualReview + s.impactUpdates.pendingApproval > 0
+              ? "warning"
+              : "success"
+          }
           link="/admin/review-queue"
           linkLabel="Open queue"
         />
@@ -163,9 +174,7 @@ export default function AdminDashboardPage() {
         />
       </div>
 
-      <p className="text-xs text-slate-400">
-        Generated {new Date(s.generatedAt).toLocaleString()}
-      </p>
+      <p className="text-xs text-slate-400">Generated {new Date(s.generatedAt).toLocaleString()}</p>
     </div>
   );
 }

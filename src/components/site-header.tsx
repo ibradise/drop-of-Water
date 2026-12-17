@@ -20,8 +20,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const isStaff =
-    state.status === "authenticated" &&
-    hasAnyRole(state.user.roles, ROLE_GROUPS.adminDashboard);
+    state.status === "authenticated" && hasAnyRole(state.user.roles, ROLE_GROUPS.adminDashboard);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -96,12 +95,7 @@ export function SiteHeader() {
                 </span>
                 {state.user.name}
               </Link>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => signOut()}
-                aria-label="Sign out"
-              >
+              <Button variant="ghost" size="sm" onClick={() => signOut()} aria-label="Sign out">
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Sign out</span>
               </Button>
@@ -131,8 +125,7 @@ export function SiteHeader() {
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {NAV.map((item) => {
-              const active =
-                pathname === item.href || pathname.startsWith(item.href + "/");
+              const active = pathname === item.href || pathname.startsWith(item.href + "/");
               return (
                 <Link
                   key={item.href}

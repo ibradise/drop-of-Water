@@ -53,9 +53,7 @@ export default function MeImpactUpdatesPage() {
       const all = await campaignsApi.list({ page: 1, limit: 100 });
       const userId = state.status === "authenticated" ? state.user.id : null;
       return all.data.filter(
-        (c) =>
-          c.createdBy === userId ||
-          c.participants.some((p) => p.userId === userId),
+        (c) => c.createdBy === userId || c.participants.some((p) => p.userId === userId),
       );
     },
     enabled: isContributor,
@@ -91,7 +89,9 @@ export default function MeImpactUpdatesPage() {
   const submit = useMutation({
     mutationFn: (id: string) => impactUpdatesApi.submit(id),
     onSuccess: () => {
-      toast.success("Your update was sent for review. We'll notify you once a manager approves it.");
+      toast.success(
+        "Your update was sent for review. We'll notify you once a manager approves it.",
+      );
       refresh();
     },
     onError: (err) => {
@@ -146,7 +146,13 @@ export default function MeImpactUpdatesPage() {
             Write progress updates for projects you work on. Managers review and publish them.
           </p>
         </div>
-        <Button size="sm" onClick={() => { setShowForm((s) => !s); setEditingId(null); }}>
+        <Button
+          size="sm"
+          onClick={() => {
+            setShowForm((s) => !s);
+            setEditingId(null);
+          }}
+        >
           <Plus className="h-4 w-4" />
           New update
         </Button>
@@ -161,14 +167,20 @@ export default function MeImpactUpdatesPage() {
               campaigns={myCampaigns}
               isPending={create.isPending}
               onSubmit={(v) => create.mutate(v)}
-              onCancel={() => { setShowForm(false); setEditingId(null); }}
+              onCancel={() => {
+                setShowForm(false);
+                setEditingId(null);
+              }}
             />
           </CardContent>
         </Card>
       ) : null}
 
       <MyUpdateList
-        onEdit={(id) => { setEditingId(id); setShowForm(true); }}
+        onEdit={(id) => {
+          setEditingId(id);
+          setShowForm(true);
+        }}
         onSubmit={(id) => submit.mutate(id)}
         onDelete={(id) => setDeleteId(id)}
         submitPending={submit.isPending}
@@ -275,17 +287,13 @@ function MyUpdateList({
               <p className="text-xs text-rose-600">Rejected: {u.rejectionReason}</p>
             ) : null}
             <div className="flex flex-wrap gap-2 pt-1">
-              {(u.status === "draft" || u.status === "rejected") ? (
+              {u.status === "draft" || u.status === "rejected" ? (
                 <>
                   <Button size="sm" variant="outline" onClick={() => onEdit(u._id)}>
                     <Pencil className="h-3.5 w-3.5" />
                     Edit
                   </Button>
-                  <Button
-                    size="sm"
-                    onClick={() => onSubmit(u._id)}
-                    isLoading={submitPending}
-                  >
+                  <Button size="sm" onClick={() => onSubmit(u._id)} isLoading={submitPending}>
                     <Send className="h-3.5 w-3.5" />
                     Submit for review
                   </Button>
@@ -351,11 +359,7 @@ function ImpactUpdateForm({
           <label htmlFor="iu-project" className="mb-1 block text-sm font-medium text-slate-700">
             Project <span className="text-rose-500">*</span>
           </label>
-          <select
-            id="iu-project"
-            {...register("projectId")}
-            className={inputCls}
-          >
+          <select id="iu-project" {...register("projectId")} className={inputCls}>
             <option value="">Pick a project…</option>
             {projects.map((p) => (
               <option key={p._id} value={p._id}>
@@ -389,7 +393,13 @@ function ImpactUpdateForm({
           <label htmlFor="iu-title" className="mb-1 block text-sm font-medium text-slate-700">
             Title <span className="text-rose-500">*</span>
           </label>
-          <input id="iu-title" type="text" maxLength={200} {...register("title")} className={inputCls} />
+          <input
+            id="iu-title"
+            type="text"
+            maxLength={200}
+            {...register("title")}
+            className={inputCls}
+          />
           {errors.title ? (
             <p className="mt-1 text-xs text-rose-600">{errors.title.message}</p>
           ) : null}
@@ -416,7 +426,9 @@ function ImpactUpdateForm({
           <select
             id="iu-att-type"
             {...register("attachmentType")}
-            onChange={(e) => setValue("attachmentType", e.target.value as FormValues["attachmentType"])}
+            onChange={(e) =>
+              setValue("attachmentType", e.target.value as FormValues["attachmentType"])
+            }
             className={inputCls}
           >
             {ATTACHMENT_TYPES.map((t) => (

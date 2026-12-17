@@ -10,9 +10,7 @@ import { Pencil, Plus } from "lucide-react";
 import { adminApi } from "@/lib/api/admin";
 import { sponsorshipsApi } from "@/lib/api/sponsorships";
 import { ApiError } from "@/lib/api/client";
-import {
-  type Sponsorship,
-} from "@/lib/schemas/sponsorship";
+import { type Sponsorship } from "@/lib/schemas/sponsorship";
 import { SPONSORSHIP_TYPES } from "@/lib/enums";
 import { Card, CardContent, EmptyState } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -216,9 +214,7 @@ export default function AdminSponsorshipsPage() {
               <CardContent className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-slate-900">
-                      {s.corporateName}
-                    </span>
+                    <span className="text-sm font-semibold text-slate-900">{s.corporateName}</span>
                     <Badge tone="neutral" className="capitalize">
                       {s.type.replace(/_/g, " ")}
                     </Badge>
@@ -235,9 +231,7 @@ export default function AdminSponsorshipsPage() {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() =>
-                        toggleActive.mutate({ id: s._id, isActive: !s.isActive })
-                      }
+                      onClick={() => toggleActive.mutate({ id: s._id, isActive: !s.isActive })}
                       isLoading={toggleActive.isPending && toggleActive.variables?.id === s._id}
                     >
                       {s.isActive ? "Hide" : "Show"}
@@ -261,11 +255,15 @@ export default function AdminSponsorshipsPage() {
                     </Button>
                   </div>
                 </div>
-                {s.message ? (
-                  <p className="text-sm text-slate-600">{s.message}</p>
-                ) : null}
+                {s.message ? <p className="text-sm text-slate-600">{s.message}</p> : null}
                 {editingId === s._id ? (
-                  <SponsorEditor sponsor={s} onDone={() => { setEditingId(null); refresh(); }} />
+                  <SponsorEditor
+                    sponsor={s}
+                    onDone={() => {
+                      setEditingId(null);
+                      refresh();
+                    }}
+                  />
                 ) : null}
               </CardContent>
             </Card>
@@ -339,7 +337,13 @@ function SponsorForm({
           <label htmlFor="sp-logo" className="mb-1 block text-sm font-medium text-slate-700">
             Logo URL
           </label>
-          <input id="sp-logo" type="text" placeholder="https://…" {...register("logoUrl")} className={inputCls} />
+          <input
+            id="sp-logo"
+            type="text"
+            placeholder="https://…"
+            {...register("logoUrl")}
+            className={inputCls}
+          />
           {errors.logoUrl ? (
             <p className="mt-1 text-xs text-rose-600">Enter a full link starting with https://</p>
           ) : null}
@@ -386,7 +390,13 @@ function SponsorForm({
           <label htmlFor="sp-message" className="mb-1 block text-sm font-medium text-slate-700">
             Message
           </label>
-          <input id="sp-message" type="text" maxLength={500} {...register("message")} className={inputCls} />
+          <input
+            id="sp-message"
+            type="text"
+            maxLength={500}
+            {...register("message")}
+            className={inputCls}
+          />
         </div>
       </div>
       <div className="flex justify-end gap-2">

@@ -23,17 +23,27 @@ export const donationsApi = {
     const validated = createDonationSchema.parse(body);
     return api
       .post<RawDonationCreateResult>("/donations", validated, { skipAuth: opts?.skipAuth })
-      .then((raw) => createDonationResultSchema.parse({ donation: toDonation(raw.donation), checkout: raw.checkout }));
+      .then((raw) =>
+        createDonationResultSchema.parse({
+          donation: toDonation(raw.donation),
+          checkout: raw.checkout,
+        }),
+      );
   },
 
   forCampaign: (campaignId: string, params?: PaginationParams) =>
-    api.get<RawPaginatedDonation>(`/donations/campaign/${campaignId}`, {query: params as Record<string, unknown> | undefined})
+    api
+      .get<RawPaginatedDonation>(`/donations/campaign/${campaignId}`, {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toDonationList(raw))
       .then((list) => paginatedDonation.parse(list)),
 
   mine: (params?: PaginationParams & { status?: string }) =>
     api
-      .get<RawPaginatedDonation>("/donations/me", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedDonation>("/donations/me", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toDonationList(raw))
       .then((list) => paginatedDonation.parse(list)),
 

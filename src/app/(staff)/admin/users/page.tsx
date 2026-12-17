@@ -258,9 +258,7 @@ function UserRow({
     if (isSelf && role === "system_admin" && draft.roles.includes("system_admin")) return;
     setDraft((d) => ({
       ...d,
-      roles: d.roles.includes(role)
-        ? d.roles.filter((r) => r !== role)
-        : [...d.roles, role],
+      roles: d.roles.includes(role) ? d.roles.filter((r) => r !== role) : [...d.roles, role],
     }));
   };
 
@@ -282,9 +280,7 @@ function UserRow({
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-medium text-slate-900">{user.name}</span>
             <span className="text-xs text-slate-500">{user.email}</span>
-            {user.isActive ? null : (
-              <Badge tone="danger">inactive</Badge>
-            )}
+            {user.isActive ? null : <Badge tone="danger">inactive</Badge>}
             {user.isVerified ? <Badge tone="success">verified</Badge> : null}
           </div>
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -313,7 +309,8 @@ function UserRow({
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {ROLES.map((r) => {
-                const locked = isSelf && r === "system_admin" && draft.roles.includes("system_admin");
+                const locked =
+                  isSelf && r === "system_admin" && draft.roles.includes("system_admin");
                 return (
                   <button
                     key={r}
@@ -322,9 +319,7 @@ function UserRow({
                     disabled={locked}
                     title={locked ? "You can't remove your own system admin role" : undefined}
                     className={`rounded-full border px-3 py-1 text-xs font-medium capitalize transition-colors ${
-                      locked
-                        ? "cursor-not-allowed opacity-50"
-                        : ""
+                      locked ? "cursor-not-allowed opacity-50" : ""
                     } ${
                       draft.roles.includes(r)
                         ? "border-sky-500 bg-sky-500 text-white"

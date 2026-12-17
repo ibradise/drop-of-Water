@@ -21,26 +21,23 @@ export default function CertificatesPage() {
           Every drop of support, verified.
         </h1>
         <p className="max-w-2xl text-slate-600">
-          Fundraising and volunteer recognition certificates carry a unique share
-          code. Enter a code to view and verify a certificate.
+          Fundraising and volunteer recognition certificates carry a unique share code. Enter a code
+          to view and verify a certificate.
         </p>
       </header>
 
       <Card>
         <CardContent className="p-6 sm:p-8">
-          <h2 className="text-base font-semibold text-slate-900">
-            Verify a certificate
-          </h2>
+          <h2 className="text-base font-semibold text-slate-900">Verify a certificate</h2>
           <p className="mt-1 text-sm text-slate-500">
-            Paste a certificate code — for example, one printed on a certificate
-            or shared with you.
+            Paste a certificate code — for example, one printed on a certificate or shared with you.
           </p>
           <div className="mt-4">
             <VerifyCertificateForm />
           </div>
           <p className="mt-3 text-xs text-slate-400">
-            Certificate codes look like &quot;DOW-FR-9F2A7C41B0&quot;. Private
-            certificates can only be opened by their owner.
+            Certificate codes look like &quot;DOW-FR-9F2A7C41B0&quot;. Private certificates can only
+            be opened by their owner.
           </p>
         </CardContent>
       </Card>
@@ -65,10 +62,7 @@ export default function CertificatesPage() {
 
       <p className="text-sm text-slate-500">
         Earned a certificate of your own?{" "}
-        <Link
-          href="/me/certificates"
-          className="font-medium text-sky-700 hover:underline"
-        >
+        <Link href="/me/certificates" className="font-medium text-sky-700 hover:underline">
           View your certificates
         </Link>
       </p>
@@ -76,15 +70,7 @@ export default function CertificatesPage() {
   );
 }
 
-function Step({
-  icon,
-  title,
-  body,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-}) {
+function Step({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
   return (
     <Card className="p-5 hover:shadow-sm">
       <div className="grid h-10 w-10 place-items-center rounded-lg bg-sky-50 text-sky-700">

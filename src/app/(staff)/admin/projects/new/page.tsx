@@ -104,7 +104,9 @@ export default function AdminNewProjectPage() {
       return projectsApi.create(payload);
     },
     onSuccess: (project) => {
-      toast.success("Your project was created as a draft. You can now add milestones, costs, and photos.");
+      toast.success(
+        "Your project was created as a draft. You can now add milestones, costs, and photos.",
+      );
       qc.invalidateQueries({ queryKey: ["admin", "projects"] });
       router.push(`/admin/projects/${project._id}/manage`);
     },
@@ -203,10 +205,7 @@ export default function AdminNewProjectPage() {
                   className={inputCls(Boolean(errors.beneficiaryCount))}
                 />
               </Field>
-              <Field
-                label="Estimated people served"
-                error={errors.estimatedPeopleServed?.message}
-              >
+              <Field label="Estimated people served" error={errors.estimatedPeopleServed?.message}>
                 <input
                   type="number"
                   min={0}

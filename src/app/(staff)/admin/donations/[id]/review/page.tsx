@@ -16,15 +16,9 @@ import { Money } from "@/components/ui/money";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Suspense, use, useState } from "react";
 
-export default function AdminDonationReviewPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function AdminDonationReviewPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense
-      fallback={<div className="h-64 animate-pulse rounded-xl bg-slate-100" />}
-    >
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-slate-100" />}>
       <ReviewInner params={params} />
     </Suspense>
   );
@@ -35,9 +29,7 @@ function ReviewInner({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
   const search = useSearchParams();
   const from =
-    search.get("from") === "/admin/review-queue"
-      ? "/admin/review-queue"
-      : "/admin/donations";
+    search.get("from") === "/admin/review-queue" ? "/admin/review-queue" : "/admin/donations";
   const qc = useQueryClient();
   const donationQ = useQuery({
     queryKey: ["donations", "get", id],
@@ -97,7 +89,9 @@ function ReviewInner({ params }: { params: Promise<{ id: string }> }) {
   const remove = useMutation({
     mutationFn: () => donationsApi.remove(id),
     onSuccess: () => {
-      toast.success("Donation removed from listings. Totals were not reversed — refund first if money moved.");
+      toast.success(
+        "Donation removed from listings. Totals were not reversed — refund first if money moved.",
+      );
       setDeleteOpen(false);
       refresh();
     },
@@ -158,10 +152,7 @@ function ReviewInner({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
-      <Link
-        href={from}
-        className="text-sm text-slate-500 hover:text-slate-700"
-      >
+      <Link href={from} className="text-sm text-slate-500 hover:text-slate-700">
         ← {from === "/admin/review-queue" ? "Back to review queue" : "Back to donations"}
       </Link>
 
@@ -190,26 +181,23 @@ function ReviewInner({ params }: { params: Promise<{ id: string }> }) {
               <p>
                 <strong>Funds already captured.</strong> The donor has been charged.{" "}
                 <strong>Approve</strong> credits the campaign and project totals.{" "}
-                <strong>Reject</strong> records a refund owed to the donor (the
-                actual gateway refund is still manual).
+                <strong>Reject</strong> records a refund owed to the donor (the actual gateway
+                refund is still manual).
               </p>
             </div>
           ) : (
             <div className="flex items-start gap-2 rounded-md bg-sky-50 p-3 text-sky-900">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
               <p>
-                <strong>Funds not yet captured.</strong> <strong>Approve</strong>{" "}
-                returns the donation to the pending queue, awaiting gateway
-                confirmation. <strong>Reject</strong> marks it failed and
-                reverses no totals.
+                <strong>Funds not yet captured.</strong> <strong>Approve</strong> returns the
+                donation to the pending queue, awaiting gateway confirmation.{" "}
+                <strong>Reject</strong> marks it failed and reverses no totals.
               </p>
             </div>
           )}
           {d.message ? (
             <div className="rounded-md bg-slate-50 p-3 text-sm text-slate-700">
-              <span className="text-xs uppercase tracking-wide text-slate-500">
-                Donor message
-              </span>
+              <span className="text-xs uppercase tracking-wide text-slate-500">Donor message</span>
               <p className="mt-1 whitespace-pre-line">{d.message}</p>
             </div>
           ) : null}
@@ -229,18 +217,15 @@ function ReviewInner({ params }: { params: Promise<{ id: string }> }) {
           <XCircle className="h-4 w-4" />
           {rejectLabel}
         </Button>
-        <Button
-          onClick={() => setDecision({ approve: true })}
-          disabled={!reviewable}
-        >
+        <Button onClick={() => setDecision({ approve: true })} disabled={!reviewable}>
           <CheckCircle2 className="h-4 w-4" />
           {approveLabel}
         </Button>
       </div>
       {!reviewable ? (
         <p className="text-xs text-slate-500">
-          This donation is {d.status.replace(/_/g, " ")} — only gifts awaiting
-          review can be decided here.
+          This donation is {d.status.replace(/_/g, " ")} — only gifts awaiting review can be decided
+          here.
         </p>
       ) : null}
 
@@ -250,8 +235,8 @@ function ReviewInner({ params }: { params: Promise<{ id: string }> }) {
             <div>
               <h3 className="text-sm font-semibold text-rose-900">Money already moved</h3>
               <p className="text-xs text-rose-700">
-                Refund reverses the campaign and project totals. Deleting only
-                removes the record — it does not reverse totals.
+                Refund reverses the campaign and project totals. Deleting only removes the record —
+                it does not reverse totals.
               </p>
             </div>
             <div className="flex gap-2">

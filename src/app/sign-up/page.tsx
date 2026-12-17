@@ -74,7 +74,9 @@ function SignUpInner() {
       router.push(`/onboarding?next=${encodeURIComponent(next)}`);
     } catch (err) {
       console.error("Sign up failed:", err);
-      toast.error("We couldn't create your account. This email may already be in use — try signing in, or try a different email.");
+      toast.error(
+        "We couldn't create your account. This email may already be in use — try signing in, or try a different email.",
+      );
       setSubmitting(false);
     }
   });
@@ -86,15 +88,10 @@ function SignUpInner() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-6">
       <header className="flex flex-col gap-2 text-center">
-        <span className="text-xs font-semibold uppercase tracking-wide text-sky-700">
-          Join us
-        </span>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Create your account
-        </h1>
+        <span className="text-xs font-semibold uppercase tracking-wide text-sky-700">Join us</span>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Create your account</h1>
         <p className="text-slate-600">
-          Sign up with email. We&rsquo;ll ask a few quick questions to set up
-          your profile.
+          Sign up with email. We&rsquo;ll ask a few quick questions to set up your profile.
         </p>
       </header>
 
@@ -121,10 +118,7 @@ function SignUpInner() {
               ) : null}
             </div>
             <div>
-              <label
-                htmlFor="password"
-                className="mb-1 block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">
                 Password
               </label>
               <div className="relative">
@@ -156,10 +150,7 @@ function SignUpInner() {
               ) : null}
             </div>
             <div>
-              <label
-                htmlFor="confirm"
-                className="mb-1 block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="confirm" className="mb-1 block text-sm font-medium text-slate-700">
                 Confirm password
               </label>
               <div className="relative">

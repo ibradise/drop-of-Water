@@ -116,8 +116,7 @@ export default function AdminProjectsPage() {
                     <div className="mt-0.5 text-xs text-slate-500">
                       <Money cents={p.currentFunding} currency={p.currency} /> of{" "}
                       <Money cents={p.budget} currency={p.currency} />
-                      {typeof p.estimatedPeopleServed === "number" &&
-                      p.estimatedPeopleServed > 0
+                      {typeof p.estimatedPeopleServed === "number" && p.estimatedPeopleServed > 0
                         ? ` · ~${p.estimatedPeopleServed.toLocaleString()} people served`
                         : null}
                     </div>

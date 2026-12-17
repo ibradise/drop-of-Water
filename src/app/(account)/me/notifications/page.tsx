@@ -26,7 +26,9 @@ export default function MeNotificationsPage() {
     },
     onError: (err) => {
       console.error("Register device token failed:", err);
-      toast.error("We couldn't turn on push notifications for this device. Please check the token and try again.");
+      toast.error(
+        "We couldn't turn on push notifications for this device. Please check the token and try again.",
+      );
     },
   });
 
@@ -46,17 +48,15 @@ export default function MeNotificationsPage() {
       <header className="flex flex-col gap-1">
         <h2 className="text-xl font-semibold text-slate-900">Notifications</h2>
         <p className="text-sm text-slate-500">
-          Your in-app notification history (newest first, up to 50). Push is opt-in
-          — register this device below to receive updates on your phone.
+          Your in-app notification history (newest first, up to 50). Push is opt-in — register this
+          device below to receive updates on your phone.
         </p>
       </header>
 
       <Card>
         <CardContent className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold text-slate-900">Push notifications</h3>
-          <p className="text-xs text-slate-500">
-            Paste the device token from your app build.
-          </p>
+          <p className="text-xs text-slate-500">Paste the device token from your app build.</p>
           <form
             className="flex flex-col gap-2 sm:flex-row"
             onSubmit={(e) => {
@@ -73,11 +73,7 @@ export default function MeNotificationsPage() {
               aria-label="Device token"
               className="flex-1 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
             />
-            <Button
-              type="submit"
-              isLoading={registerToken.isPending}
-              disabled={!tokenInput.trim()}
-            >
+            <Button type="submit" isLoading={registerToken.isPending} disabled={!tokenInput.trim()}>
               <Bell className="h-4 w-4" />
               Register
             </Button>
@@ -106,7 +102,10 @@ export default function MeNotificationsPage() {
           title="We couldn't load notifications"
           description="Something went wrong on our side. Please try again. If it keeps failing, contact support."
           action={
-            <Button variant="outline" onClick={() => qc.invalidateQueries({ queryKey: ["notifications", "me"] })}>
+            <Button
+              variant="outline"
+              onClick={() => qc.invalidateQueries({ queryKey: ["notifications", "me"] })}
+            >
               Retry
             </Button>
           }
@@ -136,9 +135,7 @@ export default function MeNotificationsPage() {
                   <h3 className="text-sm font-semibold text-slate-900">{n.title}</h3>
                 </div>
                 <p className="text-sm text-slate-600">{n.body}</p>
-                <p className="mt-1 text-xs text-slate-400">
-                  {formatDateTime(n.createdAt)}
-                </p>
+                <p className="mt-1 text-xs text-slate-400">{formatDateTime(n.createdAt)}</p>
               </div>
               {n.read ? (
                 <span className="inline-flex flex-shrink-0 items-center gap-1 text-xs text-slate-400">

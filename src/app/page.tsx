@@ -56,8 +56,7 @@ export default function HomePage() {
     refetch: refetchProjects,
   } = useQuery({
     queryKey: ["projects", "list", "fundable-featured"],
-    queryFn: () =>
-      projectsApi.list({ status: "fundable", page: 1, limit: 3 }),
+    queryFn: () => projectsApi.list({ status: "fundable", page: 1, limit: 3 }),
   });
 
   const activeCampaigns = featured?.data ?? [];
@@ -66,14 +65,8 @@ export default function HomePage() {
   // Aggregate a few headline numbers from the live data.
   const activeCount = featured?.meta.total ?? activeCampaigns.length;
   const featuredCurrency = activeCampaigns[0]?.currency ?? "ETB";
-  const featuredRaised = activeCampaigns.reduce(
-    (sum, c) => sum + c.currentAmount,
-    0,
-  );
-  const peopleServed = fundableProjects.reduce(
-    (sum, p) => sum + (p.estimatedPeopleServed ?? 0),
-    0,
-  );
+  const featuredRaised = activeCampaigns.reduce((sum, c) => sum + c.currentAmount, 0);
+  const peopleServed = fundableProjects.reduce((sum, p) => sum + (p.estimatedPeopleServed ?? 0), 0);
 
   return (
     <div className="flex flex-col">
@@ -85,12 +78,12 @@ export default function HomePage() {
             Crowdfunding for clean water
           </span>
           <h1 className="mt-6 max-w-3xl text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-            Every drop counts.{" "}
-            <span className="gradient-text">Fund a well,</span> change a community.
+            Every drop counts. <span className="gradient-text">Fund a well,</span> change a
+            community.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-balance text-lg text-slate-600">
-            Drop of Water connects donors, fundraisers, and on-the-ground project
-            teams to build lasting water infrastructure across Ethiopia.
+            Drop of Water connects donors, fundraisers, and on-the-ground project teams to build
+            lasting water infrastructure across Ethiopia.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link href="/campaigns">
@@ -111,13 +104,16 @@ export default function HomePage() {
       {/* ── Stats ────────────────────────────────────────── */}
       <section className="w-screen ml-[calc(50%-50vw)] bg-white py-10 sm:py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 sm:grid-cols-3 sm:px-6">
-          <Stat
-            label="Active campaigns"
-            value={String(activeCount)}
-          />
+          <Stat label="Active campaigns" value={String(activeCount)} />
           <Stat
             label="Raised by featured campaigns"
-            value={featuredRaised > 0 ? <Money cents={featuredRaised} currency={featuredCurrency} /> : "—"}
+            value={
+              featuredRaised > 0 ? (
+                <Money cents={featuredRaised} currency={featuredCurrency} />
+              ) : (
+                "—"
+              )
+            }
           />
           <Stat
             label="Est. people to serve"
@@ -141,9 +137,7 @@ export default function HomePage() {
                   >
                     <f.icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-lg font-semibold tracking-tight text-slate-900">
-                    {f.title}
-                  </h3>
+                  <h3 className="text-lg font-semibold tracking-tight text-slate-900">{f.title}</h3>
                   <p className="text-sm text-slate-600">{f.body}</p>
                 </div>
               </div>
@@ -153,7 +147,10 @@ export default function HomePage() {
       </section>
 
       {/* ── Active campaigns ─────────────────────────────── */}
-      <section className="w-screen ml-[calc(50%-50vw)] bg-sky-50 py-16 sm:py-24" id="active-campaigns">
+      <section
+        className="w-screen ml-[calc(50%-50vw)] bg-sky-50 py-16 sm:py-24"
+        id="active-campaigns"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <div>
@@ -174,7 +171,9 @@ export default function HomePage() {
           </div>
           {featuredLoading ? (
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 3 }, (_, i) => <CardSkeleton key={i} />)}
+              {Array.from({ length: 3 }, (_, i) => (
+                <CardSkeleton key={i} />
+              ))}
             </div>
           ) : featuredError ? (
             <EmptyState
@@ -200,7 +199,9 @@ export default function HomePage() {
             />
           ) : (
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {activeCampaigns.map((c) => <CampaignCard key={c._id} campaign={c} />)}
+              {activeCampaigns.map((c) => (
+                <CampaignCard key={c._id} campaign={c} />
+              ))}
             </div>
           )}
         </div>
@@ -230,7 +231,9 @@ export default function HomePage() {
           </div>
           {projectsLoading ? (
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 3 }, (_, i) => <CardSkeleton key={i} />)}
+              {Array.from({ length: 3 }, (_, i) => (
+                <CardSkeleton key={i} />
+              ))}
             </div>
           ) : projectsError ? (
             <EmptyState
@@ -256,7 +259,9 @@ export default function HomePage() {
             />
           ) : (
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {fundableProjects.map((p) => <ProjectCard key={p._id} project={p} />)}
+              {fundableProjects.map((p) => (
+                <ProjectCard key={p._id} project={p} />
+              ))}
             </div>
           )}
         </div>
@@ -275,8 +280,8 @@ export default function HomePage() {
             Ready to give your first birr?
           </h2>
           <p className="mt-4 max-w-xl text-cyan-50">
-            Whether you give 100 ETB or run a chapter campaign of 100,000 ETB,
-            you&rsquo;ll see the wells you helped fund and the people they serve.
+            Whether you give 100 ETB or run a chapter campaign of 100,000 ETB, you&rsquo;ll see the
+            wells you helped fund and the people they serve.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/campaigns">
@@ -303,9 +308,7 @@ export default function HomePage() {
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Card className="p-5 hover:shadow-sm">
-      <div className="text-xs font-medium uppercase tracking-wide text-slate-500">
-        {label}
-      </div>
+      <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>
       <div className="mt-1 text-2xl font-semibold text-slate-900">{value}</div>
     </Card>
   );

@@ -56,9 +56,7 @@ export default function AdminPendingUpdatesPage() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h2 className="text-xl font-semibold text-slate-900">
-          Impact updates awaiting approval
-        </h2>
+        <h2 className="text-xl font-semibold text-slate-900">Impact updates awaiting approval</h2>
         <p className="text-sm text-slate-500">
           Contributors submit field updates; managers approve or reject.
         </p>
@@ -92,9 +90,7 @@ export default function AdminPendingUpdatesPage() {
                     <Badge tone="info">submitted</Badge>
                   </div>
                   <h3 className="text-sm font-semibold text-slate-900">{u.title}</h3>
-                  <p className="whitespace-pre-line text-xs text-slate-600">
-                    {u.content}
-                  </p>
+                  <p className="whitespace-pre-line text-xs text-slate-600">{u.content}</p>
                   <div className="flex items-center gap-1 text-xs text-slate-500">
                     <CalendarDays className="h-3 w-3" />
                     {new Date(u.createdAt).toLocaleString()}

@@ -2,7 +2,16 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { ArrowRight, Award, FileText, Heart, Pencil, ShieldCheck, Sparkles, User as UserIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  FileText,
+  Heart,
+  Pencil,
+  ShieldCheck,
+  Sparkles,
+  User as UserIcon,
+} from "lucide-react";
 import { useAuth } from "@/lib/auth/context";
 import { hasAnyRole, ROLE_GROUPS } from "@/lib/enums";
 import { usersApi } from "@/lib/api/users";
@@ -59,9 +68,7 @@ export default function MePage() {
         </CardContent>
         <div className="border-t border-slate-100 px-6 py-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {u.phoneNumber ? (
-              <Field label="Phone" value={u.phoneNumber} />
-            ) : null}
+            {u.phoneNumber ? <Field label="Phone" value={u.phoneNumber} /> : null}
             <div className="sm:col-span-2">
               <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
                 Roles
@@ -76,9 +83,7 @@ export default function MePage() {
             </div>
             {u.profile ? (
               <>
-                {u.profile.location ? (
-                  <Field label="Location" value={u.profile.location} />
-                ) : null}
+                {u.profile.location ? <Field label="Location" value={u.profile.location} /> : null}
                 {u.profile.organizationName ? (
                   <Field label="Organization" value={u.profile.organizationName} />
                 ) : null}
@@ -152,9 +157,7 @@ export default function MePage() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-        {label}
-      </div>
+      <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{label}</div>
       <div className="mt-0.5 text-sm text-slate-900">{value}</div>
     </div>
   );

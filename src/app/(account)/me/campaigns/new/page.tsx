@@ -37,9 +37,7 @@ const formSchema = z
     title: z.string().min(1, "Title is required").max(200),
     summary: z.string().max(500).optional(),
     story: z.string().optional(),
-    goalAmount: z
-      .number({ message: "Enter a valid goal" })
-      .min(1, "Goal must be at least 1 ETB"),
+    goalAmount: z.number({ message: "Enter a valid goal" }).min(1, "Goal must be at least 1 ETB"),
     dropsGoal: z.number().int().min(0).optional(),
     startDate: z.string().optional(),
     endDate: z.string().optional(),
@@ -169,20 +167,15 @@ export default function NewCampaignPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        href="/me/campaigns"
-        className="text-sm text-slate-500 hover:text-slate-700"
-      >
+      <Link href="/me/campaigns" className="text-sm text-slate-500 hover:text-slate-700">
         ← Back to my campaigns
       </Link>
 
       <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Start a new campaign
-        </h1>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Start a new campaign</h1>
         <p className="text-slate-600">
-          Pick a project to back, set your goal, and write your story. You can edit
-          everything before submitting for approval.
+          Pick a project to back, set your goal, and write your story. You can edit everything
+          before submitting for approval.
         </p>
       </header>
 
@@ -191,8 +184,8 @@ export default function NewCampaignPage() {
           <CardHeader>
             <CardTitle className="text-base">Which project are you backing?</CardTitle>
             <CardDescription>
-              Only fundable projects are listed. Once a project is funded, no new
-              campaigns can be created against it.
+              Only fundable projects are listed. Once a project is funded, no new campaigns can be
+              created against it.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
@@ -251,14 +244,14 @@ export default function NewCampaignPage() {
                 <div className="mb-1.5 flex items-center justify-between">
                   <span className="font-medium text-slate-700">Project budget</span>
                   <span>
-                    <Money cents={selectedProject.currentFunding} currency={selectedProject.currency} /> of{" "}
-                    <Money cents={selectedProject.budget} currency={selectedProject.currency} />
+                    <Money
+                      cents={selectedProject.currentFunding}
+                      currency={selectedProject.currency}
+                    />{" "}
+                    of <Money cents={selectedProject.budget} currency={selectedProject.currency} />
                   </span>
                 </div>
-                <ProgressBar
-                  value={selectedProject.currentFunding}
-                  max={selectedProject.budget}
-                />
+                <ProgressBar value={selectedProject.currentFunding} max={selectedProject.budget} />
               </div>
             ) : null}
           </CardContent>
@@ -398,11 +391,7 @@ export default function NewCampaignPage() {
         </Card>
 
         <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => router.push("/me/campaigns")}
-          >
+          <Button type="button" variant="outline" onClick={() => router.push("/me/campaigns")}>
             Cancel
           </Button>
           <Button

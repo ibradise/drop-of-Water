@@ -138,11 +138,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
               <Stat
                 label="Funded"
                 value={
-                  <Money
-                    cents={project.currentFunding}
-                    currency={project.currency}
-                    emphasis="lg"
-                  />
+                  <Money cents={project.currentFunding} currency={project.currency} emphasis="lg" />
                 }
                 accent
               />
@@ -219,9 +215,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
 
       {project.milestones.length > 0 ? (
         <section>
-          <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">
-            Milestones
-          </h2>
+          <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900">Milestones</h2>
           <ol className="relative space-y-4 border-l-2 border-slate-200 pl-6">
             {project.milestones.map((m) => (
               <li key={m._id ?? m.title} className="relative">
@@ -249,9 +243,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
                       {m.status.replace(/_/g, " ")}
                     </Badge>
                   </div>
-                  {m.description ? (
-                    <p className="text-sm text-slate-600">{m.description}</p>
-                  ) : null}
+                  {m.description ? <p className="text-sm text-slate-600">{m.description}</p> : null}
                   {m.completedAt ? (
                     <span className="inline-flex items-center gap-1 text-xs text-slate-500">
                       <CalendarDays className="h-3 w-3" />
@@ -377,14 +369,10 @@ function Stat({
   return (
     <div
       className={`rounded-xl border bg-white px-3 py-2.5 ${
-        accent
-          ? "border-sky-200 bg-sky-50/40"
-          : "border-slate-200"
+        accent ? "border-sky-200 bg-sky-50/40" : "border-slate-200"
       }`}
     >
-      <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-        {label}
-      </div>
+      <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{label}</div>
       <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-900">
         {icon}
         {value}

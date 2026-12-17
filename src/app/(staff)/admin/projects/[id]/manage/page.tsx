@@ -3,7 +3,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { use, useState } from "react";
-import { CalendarDays, Image as ImageIcon, ListChecks, Plus, Receipt, Trash2, ArrowRight } from "lucide-react";
+import {
+  CalendarDays,
+  Image as ImageIcon,
+  ListChecks,
+  Plus,
+  Receipt,
+  Trash2,
+  ArrowRight,
+} from "lucide-react";
 import { toast } from "sonner";
 import { projectsApi } from "@/lib/api/projects";
 import { type ProjectStatus } from "@/lib/enums";
@@ -16,11 +24,7 @@ import { ProjectStatusBadge } from "@/components/ui/status-badges";
 import { ProgressBar } from "@/components/progress-bar";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 
-export default function AdminProjectManagePage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function AdminProjectManagePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   return <Inner id={id} />;
 }
@@ -66,8 +70,7 @@ function Inner({ id }: { id: string }) {
   });
 
   const addCostItem = useMutation({
-    mutationFn: (body: { item: string; amount: number }) =>
-      projectsApi.addCostItems(id, body),
+    mutationFn: (body: { item: string; amount: number }) => projectsApi.addCostItems(id, body),
     onSuccess: () => {
       toast.success("New cost item added to the budget.");
       qc.invalidateQueries({ queryKey: ["projects", "get", id] });
@@ -78,7 +81,9 @@ function Inner({ id }: { id: string }) {
     },
     onError: (e) => {
       console.error("Add cost item failed:", e);
-      toast.error("We couldn't add this cost item. Please check the name and amount and try again.");
+      toast.error(
+        "We couldn't add this cost item. Please check the name and amount and try again.",
+      );
     },
   });
 
@@ -94,13 +99,14 @@ function Inner({ id }: { id: string }) {
     },
     onError: (e) => {
       console.error("Add photos failed:", e);
-      toast.error("We couldn't add these photos. Please check the URLs (one per line, starting with https://) and try again.");
+      toast.error(
+        "We couldn't add these photos. Please check the URLs (one per line, starting with https://) and try again.",
+      );
     },
   });
 
   const addProofs = useMutation({
-    mutationFn: (items: Array<{ type: string; url: string }>) =>
-      projectsApi.addProofs(id, items),
+    mutationFn: (items: Array<{ type: string; url: string }>) => projectsApi.addProofs(id, items),
     onSuccess: () => {
       toast.success("New impact evidence added to this project.");
       qc.invalidateQueries({ queryKey: ["projects", "get", id] });
@@ -111,7 +117,9 @@ function Inner({ id }: { id: string }) {
     },
     onError: (e) => {
       console.error("Add proofs failed:", e);
-      toast.error("We couldn't add this proof. Use the format 'photo | https://…' (one per line) and try again.");
+      toast.error(
+        "We couldn't add this proof. Use the format 'photo | https://…' (one per line) and try again.",
+      );
     },
   });
 
@@ -121,8 +129,7 @@ function Inner({ id }: { id: string }) {
   const [newProofs, setNewProofs] = useState("");
   const [removeMilestoneId, setRemoveMilestoneId] = useState<string | null>(null);
 
-  if (projectQ.isLoading)
-    return <div className="h-64 animate-pulse rounded-xl bg-slate-100" />;
+  if (projectQ.isLoading) return <div className="h-64 animate-pulse rounded-xl bg-slate-100" />;
   if (projectQ.isError) {
     const is404 = projectQ.error instanceof ApiError && projectQ.error.statusCode === 404;
     const isUnexpected = !(projectQ.error instanceof ApiError);
@@ -160,10 +167,7 @@ function Inner({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        href={`/projects/${p._id}`}
-        className="text-sm text-slate-500 hover:text-slate-700"
-      >
+      <Link href={`/projects/${p._id}`} className="text-sm text-slate-500 hover:text-slate-700">
         ← View public page
       </Link>
 
@@ -196,10 +200,7 @@ function Inner({ id }: { id: string }) {
           ) : (
             <ul className="divide-y divide-slate-100 text-sm">
               {p.milestones.map((m) => (
-                <li
-                  key={m._id}
-                  className="flex items-center justify-between gap-3 py-2"
-                >
+                <li key={m._id} className="flex items-center justify-between gap-3 py-2">
                   <div>
                     <div className="font-medium text-slate-900">{m.title}</div>
                     {m.description ? (
@@ -259,9 +260,7 @@ function Inner({ id }: { id: string }) {
             <input
               type="text"
               value={newMilestone.description}
-              onChange={(e) =>
-                setNewMilestone((s) => ({ ...s, description: e.target.value }))
-              }
+              onChange={(e) => setNewMilestone((s) => ({ ...s, description: e.target.value }))}
               placeholder="Description (optional)"
               aria-label="Milestone description (optional)"
               className="flex-1 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -286,10 +285,7 @@ function Inner({ id }: { id: string }) {
           ) : (
             <ul className="divide-y divide-slate-100 text-sm">
               {p.costBreakdown.map((c) => (
-                <li
-                  key={c._id ?? c.item}
-                  className="flex items-center justify-between gap-3 py-2"
-                >
+                <li key={c._id ?? c.item} className="flex items-center justify-between gap-3 py-2">
                   <span className="text-slate-700">{c.item}</span>
                   <Money cents={c.amount} currency={p.currency} />
                 </li>
@@ -320,9 +316,7 @@ function Inner({ id }: { id: string }) {
               min={1}
               step={1}
               value={newCostItem.amount || ""}
-              onChange={(e) =>
-                setNewCostItem((s) => ({ ...s, amount: Number(e.target.value) }))
-              }
+              onChange={(e) => setNewCostItem((s) => ({ ...s, amount: Number(e.target.value) }))}
               placeholder="Amount (ETB)"
               aria-label="Cost item amount in ETB"
               className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500 sm:w-32"
@@ -361,7 +355,10 @@ function Inner({ id }: { id: string }) {
             className="flex flex-col gap-2"
             onSubmit={(e) => {
               e.preventDefault();
-              const urls = newPhotos.split("\n").map((s) => s.trim()).filter(Boolean);
+              const urls = newPhotos
+                .split("\n")
+                .map((s) => s.trim())
+                .filter(Boolean);
               if (urls.length === 0) return;
               addPhotos.mutate(urls);
             }}
@@ -402,9 +399,7 @@ function Inner({ id }: { id: string }) {
                     alt={proof.type}
                     className="aspect-video w-full rounded object-cover"
                   />
-                  <div className="mt-1 text-xs capitalize text-slate-600">
-                    {proof.type}
-                  </div>
+                  <div className="mt-1 text-xs capitalize text-slate-600">{proof.type}</div>
                 </li>
               ))}
             </ul>
@@ -502,8 +497,8 @@ function StatusStepper({ id, status }: { id: string; status: ProjectStatus }) {
         <div>
           <h3 className="text-sm font-semibold text-slate-900">Project status</h3>
           <p className="text-xs text-slate-500">
-            Move the project along its lifecycle. Archiving is terminal — the
-            project disappears from listings.
+            Move the project along its lifecycle. Archiving is terminal — the project disappears
+            from listings.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

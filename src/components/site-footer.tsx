@@ -9,8 +9,7 @@ import pkg from "../../package.json";
 export function SiteFooter() {
   const { state } = useAuth();
   const isAuthed = state.status === "authenticated";
-  const isCreator =
-    isAuthed && hasAnyRole(state.user.roles, ROLE_GROUPS.campaignCreators);
+  const isCreator = isAuthed && hasAnyRole(state.user.roles, ROLE_GROUPS.campaignCreators);
 
   return (
     <footer className="mt-24 border-t border-slate-200/60 bg-white">
@@ -26,8 +25,8 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="max-w-xs text-sm text-slate-500">
-              Crowdfunding for water-infrastructure projects across Ethiopia.
-              Fund wells, sponsor campaigns, see your impact.
+              Crowdfunding for water-infrastructure projects across Ethiopia. Fund wells, sponsor
+              campaigns, see your impact.
             </p>
           </div>
           <FooterCol
@@ -82,9 +81,7 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-        {title}
-      </h4>
+      <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h4>
       <ul className="mt-3 space-y-2">
         {links.map((l) => (
           <li key={l.href}>

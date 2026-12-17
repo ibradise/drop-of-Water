@@ -13,8 +13,7 @@ export default function NotFound() {
           We can&apos;t find that page
         </h1>
         <p className="mt-2 max-w-md text-slate-600">
-          The link may be wrong, or the page may have been moved. Try one of
-          these instead.
+          The link may be wrong, or the page may have been moved. Try one of these instead.
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">

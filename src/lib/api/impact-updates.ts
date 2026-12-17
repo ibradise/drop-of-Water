@@ -23,7 +23,9 @@ const paginatedImpactUpdate = paginatedSchema(impactUpdateSchema);
 export const impactUpdatesApi = {
   list: (params?: PaginationParams & { status?: string }) =>
     api
-      .get<RawPaginatedImpactUpdate>("/impact-updates", { query: params as Record<string, unknown> | undefined })
+      .get<RawPaginatedImpactUpdate>("/impact-updates", {
+        query: params as Record<string, unknown> | undefined,
+      })
       .then((raw) => toImpactUpdateList(raw))
       .then((list) => paginatedImpactUpdate.parse(list)),
 

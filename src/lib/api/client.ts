@@ -44,10 +44,7 @@ export function setTokenProvider(provider: TokenProvider | null): void {
 function getBaseUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
   if (envUrl && envUrl.length > 0) return envUrl.replace(/\/+$/, "");
-  throw new ApiError(
-    500,
-    "NEXT_PUBLIC_API_URL is not configured. Set it to the backend base URL.",
-  );
+  throw new ApiError(500, "NEXT_PUBLIC_API_URL is not configured. Set it to the backend base URL.");
 }
 
 function buildUrl(path: string, query?: Record<string, unknown>): string {
@@ -127,8 +124,7 @@ export async function apiFetch<T = unknown>(
 }
 
 export const api = {
-  get: <T>(path: string, opts?: ApiFetchOptions) =>
-    apiFetch<T>(path, { ...opts, method: "GET" }),
+  get: <T>(path: string, opts?: ApiFetchOptions) => apiFetch<T>(path, { ...opts, method: "GET" }),
   post: <T>(path: string, body?: unknown, opts?: ApiFetchOptions) =>
     apiFetch<T>(path, { ...opts, method: "POST", body }),
   patch: <T>(path: string, body?: unknown, opts?: ApiFetchOptions) =>

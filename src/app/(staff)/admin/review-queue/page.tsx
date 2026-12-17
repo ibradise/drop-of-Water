@@ -78,10 +78,7 @@ export default function AdminReviewQueuePage() {
             <Heart className="h-4 w-4" />
             Donations awaiting review
           </h2>
-          <Link
-            href="/admin/donations"
-            className="text-xs text-sky-700 hover:underline"
-          >
+          <Link href="/admin/donations" className="text-xs text-sky-700 hover:underline">
             All donations
           </Link>
         </div>
@@ -104,7 +101,9 @@ export default function AdminReviewQueuePage() {
                         <div className="flex items-center gap-2">
                           <Badge tone="warning">manual review</Badge>
                           {d.requiresManualReview ? (
-                            <Badge tone="warning">{d.paidAt ? "high-value · captured" : "high-value · uncaptured"}</Badge>
+                            <Badge tone="warning">
+                              {d.paidAt ? "high-value · captured" : "high-value · uncaptured"}
+                            </Badge>
                           ) : null}
                         </div>
                         <div className="text-sm font-medium text-slate-900">

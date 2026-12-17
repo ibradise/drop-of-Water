@@ -102,7 +102,11 @@ function OnboardingInner() {
     },
   });
 
-  if (state.status === "loading" || state.status === "authenticated" || state.status === "unauthenticated") {
+  if (
+    state.status === "loading" ||
+    state.status === "authenticated" ||
+    state.status === "unauthenticated"
+  ) {
     return <OnboardingSkeleton />;
   }
 
@@ -137,7 +141,12 @@ function OnboardingInner() {
       router.push(next);
     } catch (err) {
       console.error("Create profile failed:", err);
-      toast.error(describeApiError(err, "We couldn't create your profile. Please check your entries and try again."));
+      toast.error(
+        describeApiError(
+          err,
+          "We couldn't create your profile. Please check your entries and try again.",
+        ),
+      );
       setSubmitting(false);
     }
   });
@@ -199,16 +208,11 @@ function OnboardingInner() {
               {errors.phoneNumber ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.phoneNumber.message}</p>
               ) : (
-                <p className="mt-1 text-xs text-slate-400">
-                  We accept 09…, 07…, or +251… numbers.
-                </p>
+                <p className="mt-1 text-xs text-slate-400">We accept 09…, 07…, or +251… numbers.</p>
               )}
             </div>
             <div>
-              <label
-                htmlFor="entityType"
-                className="mb-1 block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="entityType" className="mb-1 block text-sm font-medium text-slate-700">
                 I am a…
               </label>
               <select
@@ -236,16 +240,11 @@ function OnboardingInner() {
               <Building2 className="h-4 w-4 text-slate-500" />
               <CardTitle className="text-base">Profile (optional)</CardTitle>
             </div>
-            <CardDescription>
-              These are public on your donor list entries.
-            </CardDescription>
+            <CardDescription>These are public on your donor list entries.</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="location"
-                className="mb-1 block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="location" className="mb-1 block text-sm font-medium text-slate-700">
                 Location
               </label>
               <div className="relative">
@@ -307,10 +306,7 @@ function OnboardingInner() {
               />
             </div>
             <div>
-              <label
-                htmlFor="socialUrl"
-                className="mb-1 block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="socialUrl" className="mb-1 block text-sm font-medium text-slate-700">
                 Profile URL
               </label>
               <div className="relative">
@@ -324,9 +320,7 @@ function OnboardingInner() {
                 />
               </div>
               {errors.profile?.socialUrl ? (
-                <p className="mt-1 text-xs text-rose-600">
-                  {errors.profile.socialUrl.message}
-                </p>
+                <p className="mt-1 text-xs text-rose-600">{errors.profile.socialUrl.message}</p>
               ) : null}
             </div>
           </CardContent>

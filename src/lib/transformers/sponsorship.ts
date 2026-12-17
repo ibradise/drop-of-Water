@@ -2,22 +2,24 @@ import { z } from "zod";
 import { SPONSORSHIP_TYPES } from "@/lib/enums";
 import type { Sponsorship } from "@/lib/schemas/sponsorship";
 
-export const rawSponsorshipSchema = z.object({
-  _id: z.string(),
-  campaignId: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]),
-  corporateName: z.string().min(1).max(200),
-  logoUrl: z.string().url().optional(),
-  amount: z.union([z.number(), z.string()]).optional(),
-  currency: z.string().length(3),
-  message: z.string().max(500).optional(),
-  type: z.enum(SPONSORSHIP_TYPES),
-  isActive: z.boolean(),
-  isDeleted: z.boolean().optional(),
-  createdBy: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]).optional(),
-  updatedBy: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]).optional(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-}).passthrough();
+export const rawSponsorshipSchema = z
+  .object({
+    _id: z.string(),
+    campaignId: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]),
+    corporateName: z.string().min(1).max(200),
+    logoUrl: z.string().url().optional(),
+    amount: z.union([z.number(), z.string()]).optional(),
+    currency: z.string().length(3),
+    message: z.string().max(500).optional(),
+    type: z.enum(SPONSORSHIP_TYPES),
+    isActive: z.boolean(),
+    isDeleted: z.boolean().optional(),
+    createdBy: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]).optional(),
+    updatedBy: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]).optional(),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+  })
+  .passthrough();
 
 export type RawSponsorship = z.infer<typeof rawSponsorshipSchema>;
 
@@ -37,12 +39,12 @@ export type RawPaginatedSponsorship = z.infer<typeof rawPaginatedSponsorshipSche
 
 function idOf(v: string | { _id: string } | null | undefined): string | null {
   if (!v) return null;
-  return typeof v === 'string' ? v : v._id;
+  return typeof v === "string" ? v : v._id;
 }
 
 function toNumberSafe(v: number | string | undefined): number | undefined {
   if (v === undefined) return undefined;
-  return typeof v === 'string' ? parseFloat(v) : v;
+  return typeof v === "string" ? parseFloat(v) : v;
 }
 
 export function toSponsorship(raw: RawSponsorship): Sponsorship {

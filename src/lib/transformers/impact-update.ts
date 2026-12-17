@@ -3,27 +3,40 @@ import { IMPACT_UPDATE_STATUSES, ATTACHMENT_TYPES } from "@/lib/enums";
 import type { ImpactUpdate } from "@/lib/schemas/impact-update";
 
 const refString = z.union([z.string(), z.object({ _id: z.string() }).passthrough()]);
-const refStringNullable = z.union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()]).nullable().optional();
+const refStringNullable = z
+  .union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()])
+  .nullable()
+  .optional();
 
-export const rawImpactUpdateSchema = z.object({
-  _id: z.string(),
-  projectId: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]),
-  campaignId: z.union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()]).nullable().optional(),
-  authorId: refString,
-  title: z.string().max(200),
-  content: z.string(),
-  attachments: z.array(z.object({
-    type: z.enum(ATTACHMENT_TYPES),
-    url: z.string().url(),
-  })).max(20).default([]),
-  status: z.enum(IMPACT_UPDATE_STATUSES),
-  publishedAt: z.string().nullable().optional(),
-  rejectionReason: z.string().nullable().optional(),
-  approvedBy: refStringNullable,
-  updatedBy: refString,
-  createdAt: z.string(),
-  updatedAt: z.string(),
-}).passthrough();
+export const rawImpactUpdateSchema = z
+  .object({
+    _id: z.string(),
+    projectId: z.union([z.string(), z.object({ _id: z.string() }).passthrough()]),
+    campaignId: z
+      .union([z.string(), z.null(), z.object({ _id: z.string() }).passthrough()])
+      .nullable()
+      .optional(),
+    authorId: refString,
+    title: z.string().max(200),
+    content: z.string(),
+    attachments: z
+      .array(
+        z.object({
+          type: z.enum(ATTACHMENT_TYPES),
+          url: z.string().url(),
+        }),
+      )
+      .max(20)
+      .default([]),
+    status: z.enum(IMPACT_UPDATE_STATUSES),
+    publishedAt: z.string().nullable().optional(),
+    rejectionReason: z.string().nullable().optional(),
+    approvedBy: refStringNullable,
+    updatedBy: refString,
+    createdAt: z.string(),
+    updatedAt: z.string(),
+  })
+  .passthrough();
 
 export type RawImpactUpdate = z.infer<typeof rawImpactUpdateSchema>;
 
@@ -43,13 +56,13 @@ export type RawPaginatedImpactUpdate = z.infer<typeof rawPaginatedImpactUpdateSc
 
 function idOf(v: string | { _id: string } | null | undefined): string | null {
   if (!v) return null;
-  return typeof v === 'string' ? v : v._id;
+  return typeof v === "string" ? v : v._id;
 }
 
 export function toImpactUpdate(raw: RawImpactUpdate): ImpactUpdate {
   return {
     _id: raw._id,
-    projectId: typeof raw.projectId === 'string' ? raw.projectId : raw.projectId._id,
+    projectId: typeof raw.projectId === "string" ? raw.projectId : raw.projectId._id,
     campaignId: idOf(raw.campaignId),
     authorId: idOf(raw.authorId) ?? "",
     title: raw.title,

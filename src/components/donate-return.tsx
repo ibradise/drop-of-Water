@@ -15,13 +15,7 @@ import { HIGH_VALUE_DONATION_THRESHOLD } from "@/lib/enums";
 import { useNow } from "@/lib/use-now";
 
 type Status =
-  | "pending"
-  | "completed"
-  | "manual_review"
-  | "failed"
-  | "not_found"
-  | "invalid"
-  | "timeout";
+  "pending" | "completed" | "manual_review" | "failed" | "not_found" | "invalid" | "timeout";
 
 function statusFromParams(raw: string | null): Status {
   if (raw === "success" || raw === "pending") return "pending";
@@ -31,10 +25,7 @@ function statusFromParams(raw: string | null): Status {
   return "pending";
 }
 
-function matchDonation(
-  txRef: string,
-  donations: Donation[] | undefined,
-): Donation | undefined {
+function matchDonation(txRef: string, donations: Donation[] | undefined): Donation | undefined {
   if (txRef.length === 0 || !donations) return undefined;
   return donations.find((d) => d.transactionId && d.transactionId === txRef);
 }
@@ -58,7 +49,10 @@ export function DonateReturn({ campaignId }: { campaignId: string }) {
 
   const stopPolling = (query: { state: { dataUpdateCount: number; data?: unknown } }) => {
     if (query.state.dataUpdateCount >= 20) return true;
-    const match = matchDonation(txRef, (query.state.data as { data?: Donation[] } | undefined)?.data);
+    const match = matchDonation(
+      txRef,
+      (query.state.data as { data?: Donation[] } | undefined)?.data,
+    );
     return !!match && match.status !== "pending";
   };
 
@@ -79,8 +73,7 @@ export function DonateReturn({ campaignId }: { campaignId: string }) {
     enabled: isAuthed && !isManual && initialStatus === "pending" && hasTxRef,
   });
 
-  const match =
-    matchDonation(txRef, mineQ.data?.data) ?? matchDonation(txRef, pollQ.data?.data);
+  const match = matchDonation(txRef, mineQ.data?.data) ?? matchDonation(txRef, pollQ.data?.data);
   const settled = settledFromMatch(initialStatus, match);
 
   // Never assert settlement without evidence: a bare ?status=completed link
@@ -108,36 +101,33 @@ export function DonateReturn({ campaignId }: { campaignId: string }) {
         <CardContent className="text-sm text-slate-700">
           {display === "completed" ? (
             <p>
-              Your gift has been confirmed by the payment gateway. It now counts
-              toward the campaign total and will appear in your donor history.
+              Your gift has been confirmed by the payment gateway. It now counts toward the campaign
+              total and will appear in your donor history.
             </p>
           ) : display === "manual_review" ? (
             <p>
-              Your payment has been captured. Our finance team will review the
-              gift and confirm it shortly. You will be notified when the review
-              is complete.
+              Your payment has been captured. Our finance team will review the gift and confirm it
+              shortly. You will be notified when the review is complete.
             </p>
           ) : display === "failed" ? (
             <p>
-              The gateway reported the payment as failed. No funds were
-              captured. You can try again or pick a different payment method.
+              The gateway reported the payment as failed. No funds were captured. You can try again
+              or pick a different payment method.
             </p>
           ) : display === "invalid" ? (
             <p>
-              This link doesn&apos;t identify a payment, so there&apos;s nothing
-              to confirm. If you just paid, please wait a moment and check your
-              donation history.
+              This link doesn&apos;t identify a payment, so there&apos;s nothing to confirm. If you
+              just paid, please wait a moment and check your donation history.
             </p>
           ) : display === "timeout" ? (
             <p>
-              We couldn&apos;t confirm your gift yet — gateways sometimes take a
-              few minutes. Your money is safe: check your donation history or
-              try again.
+              We couldn&apos;t confirm your gift yet — gateways sometimes take a few minutes. Your
+              money is safe: check your donation history or try again.
             </p>
           ) : (
             <p>
-              We are waiting for the payment gateway to confirm your gift. This
-              usually takes a few seconds. Please don&rsquo;t close this tab.
+              We are waiting for the payment gateway to confirm your gift. This usually takes a few
+              seconds. Please don&rsquo;t close this tab.
             </p>
           )}
         </CardContent>

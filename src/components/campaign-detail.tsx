@@ -95,7 +95,8 @@ export function CampaignDetail({ campaignId }: { campaignId: string }) {
   if (isPrivateStatus) {
     const isAuthed = state.status === "authenticated";
     const canViewPrivate =
-      isAuthed && (campaign.createdBy === state.user.id ||
+      isAuthed &&
+      (campaign.createdBy === state.user.id ||
         hasAnyRole(state.user.roles, ROLE_GROUPS.adminDashboard));
     if (!canViewPrivate) {
       if (state.status === "loading") return <CampaignDetailSkeleton />;
@@ -107,14 +108,12 @@ export function CampaignDetail({ campaignId }: { campaignId: string }) {
             </div>
             <CardTitle>This campaign isn&apos;t public yet</CardTitle>
             <CardDescription>
-              The creator is still preparing it. Please check back once it&apos;s
-              live, or explore other campaigns.
+              The creator is still preparing it. Please check back once it&apos;s live, or explore
+              other campaigns.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
-            <Button onClick={() => router.push("/campaigns")}>
-              Browse campaigns
-            </Button>
+            <Button onClick={() => router.push("/campaigns")}>Browse campaigns</Button>
           </CardContent>
         </Card>
       );

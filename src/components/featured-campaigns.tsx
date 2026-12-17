@@ -49,9 +49,7 @@ export function FeaturedCampaigns() {
     <section className="flex flex-col gap-6">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Active campaigns
-          </h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Active campaigns</h2>
           <p className="text-slate-600">Real fundraisers, real wells, real impact.</p>
         </div>
         <Link href="/campaigns">
@@ -63,10 +61,7 @@ export function FeaturedCampaigns() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {isLoading
           ? Array.from({ length: 3 }, (_, i) => (
-              <div
-                key={i}
-                className="aspect-[16/9] animate-pulse rounded-xl bg-slate-100"
-              />
+              <div key={i} className="aspect-[16/9] animate-pulse rounded-xl bg-slate-100" />
             ))
           : items.map((c) => <CampaignCard key={c._id} campaign={c} />)}
       </div>

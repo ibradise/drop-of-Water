@@ -1,14 +1,16 @@
 import { z } from "zod";
 import type { NotificationItem } from "@/lib/schemas/notification";
 
-export const rawNotificationSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  body: z.string(),
-  data: z.record(z.string(), z.string()).optional(),
-  read: z.boolean(),
-  createdAt: z.string(),
-}).passthrough();
+export const rawNotificationSchema = z
+  .object({
+    id: z.string(),
+    title: z.string(),
+    body: z.string(),
+    data: z.record(z.string(), z.string()).optional(),
+    read: z.boolean(),
+    createdAt: z.string(),
+  })
+  .passthrough();
 
 export type RawNotification = z.infer<typeof rawNotificationSchema>;
 

@@ -1,12 +1,6 @@
 import Link from "next/link";
 import { Droplets, MapPin, Users } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
 import { ProjectStatusBadge } from "@/components/ui/status-badges";
 import { ProgressBar } from "@/components/progress-bar";
@@ -18,10 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
       ? Math.min(100, Math.round((project.currentFunding / project.budget) * 100))
       : 0;
   return (
-    <Link
-      href={`/projects/${project._id}`}
-      className="group block focus:outline-none"
-    >
+    <Link href={`/projects/${project._id}`} className="group block focus:outline-none">
       <Card className="h-full overflow-hidden">
         <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
           {project.photos[0] ? (
@@ -41,13 +32,9 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         </div>
         <CardHeader>
-          <CardTitle className="line-clamp-2 group-hover:text-sky-700">
-            {project.title}
-          </CardTitle>
+          <CardTitle className="line-clamp-2 group-hover:text-sky-700">{project.title}</CardTitle>
           {project.shortDescription ? (
-            <CardDescription className="line-clamp-2">
-              {project.shortDescription}
-            </CardDescription>
+            <CardDescription className="line-clamp-2">{project.shortDescription}</CardDescription>
           ) : null}
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
@@ -57,8 +44,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 <Money cents={project.currentFunding} currency={project.currency} />
               </span>
               <span className="text-xs text-slate-500">
-                {percent}% of{" "}
-                <Money cents={project.budget} currency={project.currency} />
+                {percent}% of <Money cents={project.budget} currency={project.currency} />
               </span>
             </div>
             <ProgressBar value={project.currentFunding} max={project.budget} />

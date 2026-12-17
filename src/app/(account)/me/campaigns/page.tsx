@@ -36,9 +36,7 @@ export default function MyCampaignsPage() {
       const all = await campaignsApi.list({ page: 1, limit: 100 });
       const userId = state.status === "authenticated" ? state.user.id : null;
       const mine = all.data.filter(
-        (c) =>
-          c.createdBy === userId ||
-          c.participants.some((p) => p.userId === userId),
+        (c) => c.createdBy === userId || c.participants.some((p) => p.userId === userId),
       );
       return mine;
     },
@@ -151,18 +149,12 @@ function CampaignRow({
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2">
             <CampaignStatusBadge status={campaign.status} />
-            {campaign.createdBy ===
-            (typeof window !== "undefined" ? "" : "") ? null : null}
+            {campaign.createdBy === (typeof window !== "undefined" ? "" : "") ? null : null}
           </div>
-          <h3 className="text-base font-semibold text-slate-900">
-            {campaign.title}
-          </h3>
+          <h3 className="text-base font-semibold text-slate-900">{campaign.title}</h3>
           {projectQ.data ? (
             <p className="text-xs text-slate-500">
-              Backing:{" "}
-              <span className="font-medium text-slate-700">
-                {projectQ.data.title}
-              </span>
+              Backing: <span className="font-medium text-slate-700">{projectQ.data.title}</span>
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">

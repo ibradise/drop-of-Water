@@ -21,11 +21,7 @@ const formSchema = z.object({
   name: z.string().min(2, "At least 2 characters").max(120),
   phoneNumber: phoneNumberSchema,
   entityType: z.enum(ENTITY_TYPES).optional(),
-  avatarUrl: z
-    .string()
-    .url("Enter a valid URL, or leave blank")
-    .optional()
-    .or(z.literal("")),
+  avatarUrl: z.string().url("Enter a valid URL, or leave blank").optional().or(z.literal("")),
   bio: z.string().max(1000).optional(),
   location: z.string().max(200).optional(),
   organizationName: z.string().max(200).optional(),
@@ -120,11 +116,7 @@ export default function EditProfilePage() {
     return (
       <div className="flex flex-col items-start gap-2">
         <div className="text-sm text-slate-500">Could not load your profile.</div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => meQ.refetch()}
-        >
+        <Button variant="outline" size="sm" onClick={() => meQ.refetch()}>
           Retry
         </Button>
       </div>
@@ -150,10 +142,7 @@ export default function EditProfilePage() {
           <CardDescription>Leave a field blank to keep it empty.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form
-            onSubmit={handleSubmit((v) => save.mutate(v))}
-            className="flex flex-col gap-4"
-          >
+          <form onSubmit={handleSubmit((v) => save.mutate(v))} className="flex flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Full name" error={errors.name?.message}>
                 <input
@@ -176,10 +165,7 @@ export default function EditProfilePage() {
             </div>
 
             <Field label="Entity type" error={errors.entityType?.message}>
-              <select
-                {...register("entityType")}
-                className={inputCls(Boolean(errors.entityType))}
-              >
+              <select {...register("entityType")} className={inputCls(Boolean(errors.entityType))}>
                 {ENTITY_TYPES.map((t) => (
                   <option key={t} value={t}>
                     {t.replace(/_/g, " ")}
